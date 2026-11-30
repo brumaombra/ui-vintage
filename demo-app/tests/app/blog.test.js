@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mountSuspended } from '@nuxt/test-utils/runtime';
-import { BlogHeaderSection, BlogInfoSection, BlogPostHeader, BlogSummary, BlogTagsSection, CategoryCard, PostCard } from '@brumaombra/ui-vintage/blog';
+import { BlogHeaderSection, BlogInfoSection, BlogPostHeader, BlogSummary, BlogTagsSection, CategoryCard, HeaderCarousel, PostCard } from '@brumaombra/ui-vintage/blog';
+import { readLoadedWidth } from '../helpers/responsiveImages.js';
 
 // Labels of the details row in the post header
 const readDetailLabels = wrapper => wrapper.findAll('dt').map(label => label.text());
@@ -74,6 +75,37 @@ describe('BlogPostHeader', () => {
 		const image = wrapper.findComponent({ name: 'NuxtImg' });
 		expect(image.props('preload')).toEqual({ fetchPriority: 'high' });
 		expect(image.attributes('fetchpriority')).toBe('high');
+	});
+
+	// Below 1536px the sizes said the image was 480px wide, so desktop screens loaded the 480px file and stretched it across the 896px column
+	it('loads a featured image as wide as the post column', async () => {
+		// Mount a header with an image
+		const wrapper = await mountSuspended(BlogPostHeader, { props: { title: 'Post', image: '/cover.png' } });
+		const image = wrapper.find('img[src*="cover"]');
+
+		// Expect a file at least as wide as the image, on phones, tablets and desktops, at 1x and 2x (the column is 896px wide, inside the page padding below that)
+		for (const { screenWidth, imageWidth } of [{ screenWidth: 390, imageWidth: 366 }, { screenWidth: 800, imageWidth: 752 }, { screenWidth: 1280, imageWidth: 896 }, { screenWidth: 1440, imageWidth: 896 }]) {
+			for (const density of [1, 2]) {
+				expect(readLoadedWidth({ sizes: image.attributes('sizes'), srcset: image.attributes('srcset'), screenWidth, density }), `${screenWidth}px at ${density}x`).toBeGreaterThanOrEqual(imageWidth * density);
+			}
+		}
+	});
+});
+
+// Carousel of the latest posts on the blog home
+describe('HeaderCarousel', () => {
+	// Below 1536px the sizes said the image was 480px wide, so desktop screens loaded the 480px file and stretched it across the carousel, blurry
+	it('loads slide images as wide as they are drawn', async () => {
+		// Mount a carousel with one post
+		const wrapper = await mountSuspended(HeaderCarousel, { props: { featuredPosts: [{ path: '/blog/post', title: 'Post', image: '/cover.png' }] } });
+		const image = wrapper.find('img[src*="cover"]');
+
+		// Expect a file at least as wide as the image is drawn, at 1x and 2x: the image fills the 448px (512px from md) height of the slide, so it's drawn wider than a phone and cropped, and as wide as the carousel (up to 1088px in the landing content) on desktops
+		for (const { screenWidth, imageWidth } of [{ screenWidth: 390, imageWidth: 840 }, { screenWidth: 820, imageWidth: 960 }, { screenWidth: 1024, imageWidth: 960 }, { screenWidth: 1280, imageWidth: 1088 }, { screenWidth: 1440, imageWidth: 1088 }]) {
+			for (const density of [1, 2]) {
+				expect(readLoadedWidth({ sizes: image.attributes('sizes'), srcset: image.attributes('srcset'), screenWidth, density }), `${screenWidth}px at ${density}x`).toBeGreaterThanOrEqual(imageWidth * density);
+			}
+		}
 	});
 });
 

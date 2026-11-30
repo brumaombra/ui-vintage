@@ -188,10 +188,10 @@ const detailLabelClasses = 'text-[11px] font-semibold tracking-wider text-muted-
 			</NuxtLinkLocale>
 		</div>
 
-		<!-- Featured image (replaceable through the media slot; preloaded with a high priority, or the browser queues it behind the scripts of the page) -->
+		<!-- Featured image (replaceable through the media slot; preloaded with a high priority, or the browser queues it behind the scripts of the page), as wide as the screen up to lg and as the 896px post column from lg (each size applies from its breakpoint up) -->
 		<slot name="media">
 			<div v-if="props.image" :class="['relative mt-8 aspect-video w-full overflow-hidden rounded border border-border shadow-elevated-lg', enter('animate-uv-fade-up [animation-delay:650ms]')]">
-				<NuxtImg :src="props.image" :alt="props.imageAlt || props.title" format="avif" quality="50" :sizes="{ 480: '480px', 1536: '896px' }" loading="eager" fetchpriority="high" :preload="{ fetchPriority: 'high' }" :class="['size-full object-cover', enter('animate-uv-ken-burns')]" />
+				<NuxtImg :src="props.image" :alt="props.imageAlt || props.title" format="avif" quality="50" :sizes="{ 640: '100vw', 1024: '896px' }" loading="eager" fetchpriority="high" :preload="{ fetchPriority: 'high' }" :class="['size-full object-cover', enter('animate-uv-ken-burns')]" />
 			</div>
 		</slot>
 	</header>
