@@ -49,7 +49,7 @@ const boxStyle = computed(() => {
 		:height="props.height"
 		format="avif"
 		quality="60"
-		:sizes="{ 480: '480px', 1536: '896px' }"
+		:sizes="{ 640: '100vw', 1024: '896px' }"
 		loading="lazy"
 		decoding="async"
 		data-aos="blur-up"

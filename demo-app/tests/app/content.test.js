@@ -4,6 +4,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime';
 import RefreshIcon from '@hugeicons/core-free-icons/RefreshIcon';
 import { BlogQuote, ProseImg } from '@brumaombra/ui-vintage/content';
 import { ErrorPage } from '@brumaombra/ui-vintage/error-page';
+import { readLoadedWidth } from '../helpers/responsiveImages.js';
 
 // Blog images: the box takes the image's own shape, so the frame drawn around prose images hugs the picture
 describe('ProseImg', () => {
@@ -29,6 +30,19 @@ describe('ProseImg', () => {
 		for (const style of [{ 'max-height': '400px', 'object-fit': 'contain' }, { maxHeight: '400px' }, [{ maxHeight: '400px' }]]) {
 			const wrapper = await mountSuspended(ProseImg, { props: { src: '/images/phone.jpg', width: 1079, height: 1438 }, attrs: { style } });
 			expect(wrapper.attributes('style'), JSON.stringify(style)).toContain('width: 300px');
+		}
+	});
+
+	// Below 1536px the sizes said the image was 480px wide, so desktop screens loaded the 480px file and stretched it across the 896px column
+	it('loads a file as wide as the post column', async () => {
+		// Mount a blog illustration
+		const wrapper = await mountSuspended(ProseImg, { props: { src: '/images/cover.png', alt: 'Cover' } });
+
+		// Expect a file at least as wide as the image, on phones, tablets and desktops, at 1x and 2x (the column is 896px wide, inside the page padding below that)
+		for (const { screenWidth, imageWidth } of [{ screenWidth: 390, imageWidth: 366 }, { screenWidth: 800, imageWidth: 752 }, { screenWidth: 1280, imageWidth: 896 }, { screenWidth: 1440, imageWidth: 896 }]) {
+			for (const density of [1, 2]) {
+				expect(readLoadedWidth({ sizes: wrapper.attributes('sizes'), srcset: wrapper.attributes('srcset'), screenWidth, density }), `${screenWidth}px at ${density}x`).toBeGreaterThanOrEqual(imageWidth * density);
+			}
 		}
 	});
 });
