@@ -64,6 +64,17 @@ describe('BlogPostHeader', () => {
 		const fallback = await mountSuspended(BlogPostHeader, { props: { title: 'Post', image: '/cover.png' } });
 		expect(fallback.find('img[src*="cover"]').attributes('alt')).toBe('Post');
 	});
+
+	// The preload of the featured image had no priority, so the browser fetched it after the scripts of the page and the largest paint came late
+	it('preloads the featured image with a high priority', async () => {
+		// Mount a header with an image
+		const wrapper = await mountSuspended(BlogPostHeader, { props: { title: 'Post', image: '/cover.png' } });
+
+		// Expect the image and its preload marked as high priority
+		const image = wrapper.findComponent({ name: 'NuxtImg' });
+		expect(image.props('preload')).toEqual({ fetchPriority: 'high' });
+		expect(image.attributes('fetchpriority')).toBe('high');
+	});
 });
 
 describe('BlogSummary', () => {
