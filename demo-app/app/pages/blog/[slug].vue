@@ -25,10 +25,15 @@ if (!post.value) {
 // Fetch related posts
 const { data: relatedPosts } = await useAsyncData(`related-posts-${slug}-${locale.value}`, async () => {
 	// Get all posts except current post
-	const posts = await queryCollection('blog').select('title', 'description', 'image', 'categoryText', 'path').where('language', '=', locale.value).where('path', '<>', postPath).all();
+	const posts = await queryCollection('blog').select('title', 'description', 'image', 'categoryText', 'categorySlug', 'tags', 'path').where('language', '=', locale.value).where('path', '<>', postPath).all();
 
-	// Return 4 posts in a stable order for this post
-	return sortByStableSeed(posts || [], relatedSeed, relatedPost => relatedPost.path || relatedPost.title).slice(0, 4);
+	// Rank them by the topics they share with this post (each shared tag counts twice, the same category once), keeping a stable order among equals
+	const postTags = new Set(post.value?.tags || []);
+	const scoreOf = relatedPost => 2 * (relatedPost.tags || []).filter(tag => postTags.has(tag)).length + (relatedPost.categorySlug === post.value?.categorySlug ? 1 : 0);
+	const ranked = sortByStableSeed(posts || [], relatedSeed, relatedPost => relatedPost.path || relatedPost.title).sort((first, second) => scoreOf(second) - scoreOf(first));
+
+	// Return the 4 closest posts
+	return ranked.slice(0, 4);
 });
 
 // Fetch related categories

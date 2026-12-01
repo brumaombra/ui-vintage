@@ -57,10 +57,11 @@ const hasMorePosts = ref(posts.value.length < totalPosts);
 const loadMorePosts = async () => {
 	isLoading.value = true;
 	try {
-		currentPage.value++;
+		const nextPage = currentPage.value + 1; // The page counter moves only once the page has loaded, or a failed load would count a page that isn't shown
 		const allPosts = await queryCollection('blog').select('title', 'description', 'image', 'categoryText', 'path', 'tags').where('language', '=', locale.value).order('datePublished', 'DESC').all();
 		const matchingPosts = filterPostsByTag(allPosts);
-		const nextPosts = matchingPosts.slice(0, currentPage.value * postsPerPage);
+		const nextPosts = matchingPosts.slice(0, nextPage * postsPerPage);
+		currentPage.value = nextPage;
 
 		posts.value = nextPosts;
 		hasMorePosts.value = nextPosts.length < matchingPosts.length;
