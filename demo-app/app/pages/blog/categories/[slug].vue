@@ -54,8 +54,9 @@ const hasMorePosts = ref(posts.value.length < totalPosts);
 const loadMorePosts = async () => {
 	isLoading.value = true;
 	try {
-		currentPage.value++;
-		const morePosts = await queryCollection('blog').select('title', 'description', 'image', 'categoryText', 'path').where('categorySlug', '=', slug).where('language', '=', locale.value).order('datePublished', 'DESC').skip((currentPage.value - 1) * postsPerPage).limit(postsPerPage).all();
+		const nextPage = currentPage.value + 1; // The page counter moves only once the page has loaded, or a failed load would skip a page
+		const morePosts = await queryCollection('blog').select('title', 'description', 'image', 'categoryText', 'path').where('categorySlug', '=', slug).where('language', '=', locale.value).order('datePublished', 'DESC').skip((nextPage - 1) * postsPerPage).limit(postsPerPage).all();
+		currentPage.value = nextPage;
 		if (morePosts.length === 0) {
 			hasMorePosts.value = false;
 		} else {
