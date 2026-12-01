@@ -5,7 +5,6 @@ import { useI18n } from 'vue-i18n';
 import { HugeiconsIcon } from '@hugeicons/vue';
 import BlogProgressBar from '../../blog/BlogProgressBar.vue';
 import LogoImage from '../../logo-image/LogoImage.vue';
-import { Button } from '../../ui/button';
 import { cn } from '../../../lib/utils';
 import LandingNavbarMenu from './LandingNavbarMenu.vue';
 import type { LandingNavbarLink } from './types';
@@ -106,14 +105,17 @@ const logoAlt = computed(() => props.appName ? t('uiVintage.common.logo', { name
 
 				<!-- Right-aligned content -->
 				<div :class="cn('flex items-center justify-end gap-2 sm:gap-3', props.rightClass)">
-					<!-- Links in the bar, on wide screens -->
+					<!-- Links in the bar, on wide screens: primary icons, the current page in a tinted box with a primary bar along its bottom (like the side menu and the dashboard sidebar), and a faint preview of that bar on hover -->
 					<div v-if="barLinks.length" class="max-md:hidden">
-						<div class="flex items-center gap-1">
-							<Button v-for="link in barLinks" :key="link.id" :to="link.to" :target="link.newTab ? '_blank' : undefined" :aria-current="link.active ? 'page' : undefined" variant="ghost" size="sm" class="px-2.5 xl:px-3">
-								<HugeiconsIcon v-if="link.icon" :icon="link.icon" class="size-4 max-xl:hidden" />
-								{{ link.label }}
-							</Button>
-						</div>
+						<ul class="flex items-center gap-1">
+							<li v-for="link in barLinks" :key="link.id">
+								<NuxtLinkLocale :to="link.to" :target="link.newTab ? '_blank' : undefined" :aria-current="link.active ? 'page' : undefined" :data-active="link.active ? 'true' : undefined" :class="cn('relative flex h-10 items-center gap-2 overflow-hidden rounded px-2.5 text-[13px] font-semibold text-foreground transition-colors duration-150 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/45 data-[active=true]:bg-primary/10 xl:px-3', 'before:absolute before:inset-x-2 before:bottom-0 before:h-0.5 before:origin-center before:scale-x-0 before:bg-primary before:opacity-40 before:transition-[scale,opacity] before:duration-300 before:ease-spring hover:before:scale-x-100 data-[active=true]:before:scale-x-100 data-[active=true]:before:opacity-100')">
+									<!-- Icon, from the lg breakpoint (the links fit without it below) -->
+									<HugeiconsIcon v-if="link.icon" :icon="link.icon" class="size-4 text-primary max-lg:hidden" />
+									{{ link.label }}
+								</NuxtLinkLocale>
+							</li>
+						</ul>
 					</div>
 
 					<slot name="right" />
