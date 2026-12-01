@@ -109,7 +109,7 @@ const logoAlt = computed(() => props.appName ? t('uiVintage.common.logo', { name
 					<!-- Links in the bar, on wide screens -->
 					<div v-if="barLinks.length" class="max-md:hidden">
 						<div class="flex items-center gap-1">
-							<Button v-for="link in barLinks" :key="link.id" :to="link.to" :target="link.newTab ? '_blank' : undefined" variant="ghost" size="sm" class="px-2.5 xl:px-3">
+							<Button v-for="link in barLinks" :key="link.id" :to="link.to" :target="link.newTab ? '_blank' : undefined" :aria-current="link.active ? 'page' : undefined" variant="ghost" size="sm" class="px-2.5 xl:px-3">
 								<HugeiconsIcon v-if="link.icon" :icon="link.icon" class="size-4 max-xl:hidden" />
 								{{ link.label }}
 							</Button>

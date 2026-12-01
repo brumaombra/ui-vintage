@@ -3734,6 +3734,7 @@ interface LandingNavbarLink {
     icon?: HugeiconsIconDefinition | null;
     description?: string;
     newTab?: boolean;
+    active?: boolean;
     menuOnly?: boolean;
 }
 interface LandingFooterLink {
@@ -3853,6 +3854,7 @@ interface LandingNavbarLink {
     icon?: HugeiconsIconDefinition | null;
     description?: string;
     newTab?: boolean;
+    active?: boolean;
     menuOnly?: boolean;
 }
 ```
