@@ -50,6 +50,11 @@
 		"bottomNav": {
 			"label": "Основная навигация"
 		},
+		"landingNavbar": {
+			"menu": "Меню",
+			"openMenu": "Открыть меню",
+			"menuDescription": "Ссылки на все разделы сайта."
+		},
 		"commandDialog": {
 			"title": "Палитра команд",
 			"description": "Найти команду для выполнения..."

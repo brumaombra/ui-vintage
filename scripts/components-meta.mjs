@@ -685,7 +685,7 @@ setBusy(true, { label: 'Creating...', variant: 'fullscreen', mark: AppLogoMark }
 	},
 	'landing-navbar': {
 		category: 'layout',
-		description: 'Landing navbar with app name or logo, an optional reading progress bar, and a `right` slot.'
+		description: 'Landing navbar with app name or logo, an optional reading progress bar, and a `right` slot. Pass `links` to show them in the bar from the md breakpoint and in a side menu, opened by a button before the logo, on phones.'
 	},
 	'landing-content': {
 		category: 'layout',

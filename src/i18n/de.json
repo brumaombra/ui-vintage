@@ -50,6 +50,11 @@
 		"bottomNav": {
 			"label": "Hauptnavigation"
 		},
+		"landingNavbar": {
+			"menu": "Menü",
+			"openMenu": "Menü öffnen",
+			"menuDescription": "Links zu allen Bereichen der Website."
+		},
 		"commandDialog": {
 			"title": "Befehlspalette",
 			"description": "Nach einem auszuführenden Befehl suchen..."

@@ -50,6 +50,11 @@
 		"bottomNav": {
 			"label": "メインナビゲーション"
 		},
+		"landingNavbar": {
+			"menu": "メニュー",
+			"openMenu": "メニューを開く",
+			"menuDescription": "サイトのすべてのセクションへのリンク。"
+		},
 		"commandDialog": {
 			"title": "コマンドパレット",
 			"description": "実行するコマンドを検索..."

@@ -3663,7 +3663,7 @@ All landing layout parts in one entry point (shell, navbar, content, footer).
 
 ```ts
 import { LandingContent, LandingShell, LandingNavbar, LandingFooter } from '@brumaombra/ui-vintage/landing';
-import type { LandingFooterLink, LandingFooterSection } from '@brumaombra/ui-vintage/landing';
+import type { LandingNavbarLink, LandingFooterLink, LandingFooterSection } from '@brumaombra/ui-vintage/landing';
 ```
 
 #### `LandingContent`
@@ -3697,6 +3697,8 @@ import type { LandingFooterLink, LandingFooterSection } from '@brumaombra/ui-vin
 | `leftClass` | `HTMLAttributes['class']` |  |
 | `rightClass` | `HTMLAttributes['class']` |  |
 | `showProgress` | `boolean` | `false` |
+| `links` | `LandingNavbarLink[]` | `[]` |
+| `menuTitle` | `string` | `''` |
 
 - **Slots:** `left`, `right`.
 
@@ -3726,6 +3728,15 @@ import type { LandingFooterLink, LandingFooterSection } from '@brumaombra/ui-vin
 #### Functions, constants, and types
 
 ```ts
+interface LandingNavbarLink {
+    id: string;
+    label: string;
+    to: string;
+    icon?: HugeiconsIconDefinition | null;
+    description?: string;
+    newTab?: boolean;
+    menuOnly?: boolean;
+}
 interface LandingFooterLink {
     id: string;
     label: string;
@@ -3808,10 +3819,11 @@ interface LandingFooterSection {
 
 ### `@brumaombra/ui-vintage/landing-navbar`
 
-Landing navbar with app name or logo, an optional reading progress bar, and a `right` slot.
+Landing navbar with app name or logo, an optional reading progress bar, and a `right` slot. Pass `links` to show them in the bar from the md breakpoint and in a side menu, opened by a button before the logo, on phones.
 
 ```ts
 import { LandingNavbar } from '@brumaombra/ui-vintage/landing-navbar';
+import type { LandingNavbarLink } from '@brumaombra/ui-vintage/landing-navbar';
 ```
 
 #### `LandingNavbar`
@@ -3828,8 +3840,24 @@ import { LandingNavbar } from '@brumaombra/ui-vintage/landing-navbar';
 | `leftClass` | `HTMLAttributes['class']` |  |
 | `rightClass` | `HTMLAttributes['class']` |  |
 | `showProgress` | `boolean` | `false` |
+| `links` | `LandingNavbarLink[]` | `[]` |
+| `menuTitle` | `string` | `''` |
 
 - **Slots:** `left`, `right`.
+
+#### Functions, constants, and types
+
+```ts
+interface LandingNavbarLink {
+    id: string;
+    label: string;
+    to: string;
+    icon?: HugeiconsIconDefinition | null;
+    description?: string;
+    newTab?: boolean;
+    menuOnly?: boolean;
+}
+```
 
 ---
 

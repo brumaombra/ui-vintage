@@ -50,6 +50,11 @@
 		"bottomNav": {
 			"label": "主导航"
 		},
+		"landingNavbar": {
+			"menu": "菜单",
+			"openMenu": "打开菜单",
+			"menuDescription": "网站所有板块的链接。"
+		},
 		"commandDialog": {
 			"title": "命令面板",
 			"description": "搜索要运行的命令..."

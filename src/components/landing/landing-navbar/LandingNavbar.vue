@@ -2,9 +2,13 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import type { HTMLAttributes } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { HugeiconsIcon } from '@hugeicons/vue';
 import BlogProgressBar from '../../blog/BlogProgressBar.vue';
 import LogoImage from '../../logo-image/LogoImage.vue';
+import { Button } from '../../ui/button';
 import { cn } from '../../../lib/utils';
+import LandingNavbarMenu from './LandingNavbarMenu.vue';
+import type { LandingNavbarLink } from './types';
 
 // Props
 const props = withDefaults(defineProps<{
@@ -18,12 +22,16 @@ const props = withDefaults(defineProps<{
 	leftClass?: HTMLAttributes['class'];
 	rightClass?: HTMLAttributes['class'];
 	showProgress?: boolean;
+	links?: LandingNavbarLink[];
+	menuTitle?: string;
 }>(), {
 	appName: '',
 	appLogo: '',
 	appLogoDark: '',
 	appLinkTo: '/',
-	showProgress: false
+	showProgress: false,
+	links: () => [],
+	menuTitle: ''
 });
 
 const SCROLL_THRESHOLD_PX = 12;
@@ -52,6 +60,9 @@ const hasDarkLogo = computed(() => darkLogo.value !== lightLogo.value);
 
 const { t } = useI18n();
 
+// Links shown in the bar on wide screens (the menu holds all of them)
+const barLinks = computed(() => props.links.filter(link => !link.menuOnly));
+
 // Logo alt text (also names the home link when the app name is not shown)
 const logoAlt = computed(() => props.appName ? t('uiVintage.common.logo', { name: props.appName }) : t('uiVintage.common.home'));
 </script>
@@ -72,7 +83,12 @@ const logoAlt = computed(() => props.appName ? t('uiVintage.common.logo', { name
 		<div :class="cn('relative h-full transition-[padding] duration-500 ease-out-expo motion-reduce:transition-none', isScrolled ? 'px-2 sm:px-4' : 'px-0')">
 			<nav :class="cn('mx-auto flex h-full items-center justify-between px-3 transition-[max-width,padding] duration-500 ease-out-expo motion-reduce:transition-none sm:px-6 lg:px-8', isScrolled ? 'max-w-5xl sm:px-5 lg:px-5' : 'max-w-6xl', props.containerClass)">
 				<!-- Left-aligned content -->
-				<div :class="cn('flex items-center', props.leftClass)">
+				<div :class="cn('flex items-center gap-2 sm:gap-3', props.leftClass)">
+					<!-- Menu button with every link, on smaller screens (the wrapper holds the only display class, so the button's own display can't override it) -->
+					<div v-if="props.links.length" class="md:hidden">
+						<LandingNavbarMenu :links="props.links" :title="props.menuTitle" />
+					</div>
+
 					<slot name="left">
 						<!-- Home link (the path is localized) -->
 						<NuxtLinkLocale v-if="lightLogo || props.appName" :to="props.appLinkTo" class="inline-flex items-center gap-2 transition-opacity duration-150 hover:opacity-80">
@@ -82,8 +98,8 @@ const logoAlt = computed(() => props.appName ? t('uiVintage.common.logo', { name
 								<LogoImage v-if="hasDarkLogo" :src="darkLogo" :alt="logoAlt" :size="44" :sizes="{ 320: '44px', 640: '36px' }" loading="eager" :class="cn('hidden size-11 sm:size-9 shrink-0 object-contain dark:block', props.logoClass)" />
 							</template>
 
-							<!-- App name -->
-							<span v-if="props.appName" class="hidden sm:inline! text-xl font-semibold tracking-tight text-foreground">
+							<!-- App name (hidden on tablets when the bar shows links, so they fit next to the logo) -->
+							<span v-if="props.appName" :class="cn('hidden sm:inline! whitespace-nowrap text-xl font-semibold tracking-tight text-foreground', barLinks.length && 'md:max-lg:hidden!')">
 								{{ props.appName }}
 							</span>
 						</NuxtLinkLocale>
@@ -92,6 +108,16 @@ const logoAlt = computed(() => props.appName ? t('uiVintage.common.logo', { name
 
 				<!-- Right-aligned content -->
 				<div :class="cn('flex items-center justify-end gap-2 sm:gap-3', props.rightClass)">
+					<!-- Links in the bar, on wide screens -->
+					<div v-if="barLinks.length" class="max-md:hidden">
+						<div class="flex items-center gap-1">
+							<Button v-for="link in barLinks" :key="link.id" :to="link.to" :target="link.newTab ? '_blank' : undefined" variant="ghost" size="sm" class="px-2.5 xl:px-3">
+								<HugeiconsIcon v-if="link.icon" :icon="link.icon" class="size-4 max-xl:hidden" />
+								{{ link.label }}
+							</Button>
+						</div>
+					</div>
+
 					<slot name="right" />
 				</div>
 			</nav>
