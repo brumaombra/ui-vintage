@@ -3698,7 +3698,6 @@ import type { LandingNavbarLink, LandingFooterLink, LandingFooterSection } from 
 | `rightClass` | `HTMLAttributes['class']` |  |
 | `showProgress` | `boolean` | `false` |
 | `links` | `LandingNavbarLink[]` | `[]` |
-| `menuTitle` | `string` | `''` |
 
 - **Slots:** `left`, `right`.
 
@@ -3841,7 +3840,6 @@ import type { LandingNavbarLink } from '@brumaombra/ui-vintage/landing-navbar';
 | `rightClass` | `HTMLAttributes['class']` |  |
 | `showProgress` | `boolean` | `false` |
 | `links` | `LandingNavbarLink[]` | `[]` |
-| `menuTitle` | `string` | `''` |
 
 - **Slots:** `left`, `right`.
 

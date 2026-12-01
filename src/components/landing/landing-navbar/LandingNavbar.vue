@@ -23,15 +23,13 @@ const props = withDefaults(defineProps<{
 	rightClass?: HTMLAttributes['class'];
 	showProgress?: boolean;
 	links?: LandingNavbarLink[];
-	menuTitle?: string;
 }>(), {
 	appName: '',
 	appLogo: '',
 	appLogoDark: '',
 	appLinkTo: '/',
 	showProgress: false,
-	links: () => [],
-	menuTitle: ''
+	links: () => []
 });
 
 const SCROLL_THRESHOLD_PX = 12;
@@ -86,7 +84,7 @@ const logoAlt = computed(() => props.appName ? t('uiVintage.common.logo', { name
 				<div :class="cn('flex items-center gap-2 sm:gap-3', props.leftClass)">
 					<!-- Menu button with every link, on smaller screens (the wrapper holds the only display class, so the button's own display can't override it) -->
 					<div v-if="props.links.length" class="md:hidden">
-						<LandingNavbarMenu :links="props.links" :title="props.menuTitle" />
+						<LandingNavbarMenu :links="props.links" :app-name="props.appName" :light-logo="lightLogo" :dark-logo="darkLogo" />
 					</div>
 
 					<slot name="left">
