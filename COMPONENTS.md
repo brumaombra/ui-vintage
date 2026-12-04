@@ -1775,11 +1775,11 @@ import { InfoCard } from '@brumaombra/ui-vintage/info-card';
 
 ### `@brumaombra/ui-vintage/line-chart`
 
-Line chart of a value over time, drawn in SVG (no charting library). Straight or stepped line with a gradient fill, a dashed grid with value labels, time labels that fit the width, an optional reference line, and a live dot on the last point. Hover, drag with a finger, or use the arrow keys to show a tooltip, which fades in and glides from point to point; replace it with the `tooltip` slot. The line draws itself from left to right when the chart appears, and again when `redrawKey` changes (pass the selected period): other data updates, like live ones, change it in place. `animate: false` (or reduce motion) shows it at once. Give it a height with `class` (`h-72` by default).
+Line chart of a value over time, drawn in SVG (no charting library). Straight or stepped line with a gradient fill, a dashed grid with value labels, time labels that fit the width, an optional reference line, and a live dot on the last point. Hover, drag with a finger, or use the arrow keys to show a tooltip, which fades in and glides from point to point; replace it with the `tooltip` slot. The line draws itself from left to right when the chart appears, and again when `redrawKey` changes (pass the selected period): other data updates, like live ones, change it in place. `animate: false` (or reduce motion) shows it at once. For several lines, pass `series` (`{ key, label, color, data }[]`) instead of `data`: each line is drawn in its colour (any CSS colour; the chart colours of the theme in turn when left out) with its own fill (`fill: false` for many lines) and live dot, and the tooltip lists the value of every line at the hovered time, the highest first; `formatTooltipY` formats them (it gets the key of the series and the time), and the `tooltip` slot gets them as `values`. The elements of each series carry its key in `data-series`, and `data-state` on `line-chart-series` says whether the lines are `drawing`, `drawn` or `faded`. `timeZone` sets the time zone of the default date formats. Give it a height with `class` (`h-72` by default).
 
 ```ts
 import { LineChart } from '@brumaombra/ui-vintage/line-chart';
-import type { LineChartPoint } from '@brumaombra/ui-vintage/line-chart';
+import type { LineChartPoint, LineChartSeries, LineChartValue } from '@brumaombra/ui-vintage/line-chart';
 ```
 
 ```vue
@@ -1789,13 +1789,19 @@ import type { LineChartPoint } from '@brumaombra/ui-vintage/line-chart';
         <p>{{ point[1] }}%</p>
     </template>
 </LineChart>
+
+<LineChart :series="[
+    { key: 'ada', label: 'Ada', color: 'var(--chart-1)', data: adaHistory },
+    { key: 'alan', label: 'Alan', color: 'var(--chart-2)', data: alanHistory }
+]" curve="step" :min="0" :fill="false" :format-y="value => `${Math.round(value)}%`" aria-label="Chance of each option" class="h-64" />
 ```
 
 #### `LineChart`
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `data` *(required)* | `LineChartPoint[]` |  |
+| `data` | `LineChartPoint[]` | `[]` |
+| `series` | `LineChartSeries[]` |  |
 | `curve` | `'linear' \| 'step'` | `'linear'` |
 | `min` | `number` |  |
 | `max` | `number` |  |
@@ -1806,7 +1812,9 @@ import type { LineChartPoint } from '@brumaombra/ui-vintage/line-chart';
 | `formatX` | `(timestamp: number) => string` |  |
 | `formatY` | `(value: number) => string` |  |
 | `formatTooltipX` | `(timestamp: number) => string` |  |
+| `formatTooltipY` | `(value: number, context: { key?: string \| number; timestamp: number }) => string` |  |
 | `locale` | `string` |  |
+| `timeZone` | `string` |  |
 | `ariaLabel` | `string` |  |
 | `animate` | `boolean` | `true` |
 | `redrawKey` | `string \| number` |  |
@@ -1818,6 +1826,18 @@ import type { LineChartPoint } from '@brumaombra/ui-vintage/line-chart';
 
 ```ts
 type LineChartPoint = [number, number]
+interface LineChartSeries {
+    key: string | number;
+    label: string;
+    color?: string;
+    data: LineChartPoint[];
+}
+interface LineChartValue {
+    key?: string | number;
+    label?: string;
+    color?: string;
+    value: number;
+}
 ```
 
 ---

@@ -30,7 +30,7 @@ import { DataTable } from '@brumaombra/ui-vintage/data-table';
 import type { DataTableColumn, DataTableSort } from '@brumaombra/ui-vintage/data-table';
 import { InfoCard } from '@brumaombra/ui-vintage/info-card';
 import { LineChart } from '@brumaombra/ui-vintage/line-chart';
-import type { LineChartPoint } from '@brumaombra/ui-vintage/line-chart';
+import type { LineChartPoint, LineChartSeries } from '@brumaombra/ui-vintage/line-chart';
 import { ListGroup, ListRow } from '@brumaombra/ui-vintage/list';
 import { Slider } from '@brumaombra/ui-vintage/slider';
 import { Input } from '@brumaombra/ui-vintage/input';
@@ -191,6 +191,21 @@ const selectChancePeriod = (period: unknown) => {
 	if (typeof period === 'string' && period) chancePeriod.value = period;
 };
 
+// Several lines: the chance of each of four options, which add up to 100 at every point (each line in a chart colour of the theme, the default of a series without a colour)
+const optionNames = ['Ada', 'Alan', 'Grace', 'Linus'];
+const optionWalks = optionNames.map((_, index) => seededWalk({ count: 30, start: 25, spread: 14, seed: 23 + index * 31, minimum: 2 }));
+const optionSeries: LineChartSeries[] = optionNames.map((name, optionIndex) => ({
+	key: name.toLowerCase(),
+	label: name,
+	data: optionWalks[optionIndex].map((value, pointIndex): LineChartPoint => {
+		const total = optionWalks.reduce((sum, walk) => sum + walk[pointIndex], 0);
+		return [chartStart + pointIndex * DAY, Math.round(value / total * 1000) / 10];
+	})
+}));
+
+// The chances in the tooltip, more precise than the labels of the scale
+const formatChance = (value: number) => `${value.toFixed(1)}%`;
+
 // Add a point to the chance chart, one step after the last one
 const addChancePoint = () => {
 	const [lastTime, lastValue] = chanceHistory.value[chanceHistory.value.length - 1];
@@ -207,7 +222,14 @@ const lineChartCode = `<!-- The line draws itself when the chart appears, and ag
     </template>
 </LineChart>
 
-<LineChart :data="revenue" :format-y="formatEuro" :show-last-point="false" class="h-56" />`;
+<LineChart :data="revenue" :format-y="formatEuro" :show-last-point="false" class="h-56" />
+
+<!-- Several lines: a series each, in its colour (the chart colours of the theme by default); the tooltip lists them all, the highest first -->
+<LineChart :series="[
+    { key: 'ada', label: 'Ada', color: 'var(--chart-1)', data: adaHistory },
+    { key: 'alan', label: 'Alan', color: 'var(--chart-2)', data: alanHistory }
+]" curve="step" :min="0" :fill="false" :format-y="formatPercent" :format-tooltip-y="value => \`\${value.toFixed(1)}%\`"
+    aria-label="Chance of each option over time" class="h-64 md:h-80" />`;
 
 const listCode = `<ListGroup title="Preferences" hint="Saved as soon as they change.">
     <ListRow label="Favourites" :icon="FavouriteIcon" icon-tile to="/favourites" :badge="3" />
@@ -319,7 +341,7 @@ const avatarCode = `<Avatar size="lg" status="online">
 		</DemoSection>
 
 		<!-- Line chart -->
-		<DemoSection id="line-chart" title="Line chart" badge="New" description="A value over time, drawn in SVG with no charting library. Stepped or straight line, gradient fill, grid and labels that fit the width, a reference line and a live dot on the last point. The line draws itself in, and again on a new period. Hover, drag with a finger, or focus it and use the arrow keys." :code="lineChartCode">
+		<DemoSection id="line-chart" title="Line chart" badge="New" description="A value over time, drawn in SVG with no charting library. Stepped or straight line, gradient fill, grid and labels that fit the width, a reference line and a live dot on the last point. Several lines with series, each in its colour, with a tooltip that lists them all. The line draws itself in, and again on a new period. Hover, drag with a finger, or focus it and use the arrow keys." :code="lineChartCode">
 			<div class="flex flex-col gap-6">
 				<Card padding="none">
 					<div class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
@@ -345,6 +367,14 @@ const avatarCode = `<Avatar size="lg" status="online">
 					</div>
 					<div class="p-3 md:p-5">
 						<LineChart :data="revenueHistory" :format-y="formatEuro" :show-last-point="false" aria-label="Daily revenue over 30 days" class="h-56" />
+					</div>
+				</Card>
+				<Card padding="none">
+					<div class="border-b border-border px-5 py-4">
+						<CardTitle>Chance of each option</CardTitle>
+					</div>
+					<div class="p-3 md:p-5">
+						<LineChart :series="optionSeries" curve="step" :min="0" :fill="false" :format-y="formatPercent" :format-tooltip-y="formatChance" aria-label="Chance of each option over time" class="h-64 md:h-80" />
 					</div>
 				</Card>
 			</div>
