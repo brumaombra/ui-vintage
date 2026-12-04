@@ -203,9 +203,6 @@ const optionSeries: LineChartSeries[] = optionNames.map((name, optionIndex) => (
 	})
 }));
 
-// The chances in the tooltip, more precise than the labels of the scale
-const formatChance = (value: number) => `${value.toFixed(1)}%`;
-
 // Add a point to the chance chart, one step after the last one
 const addChancePoint = () => {
 	const [lastTime, lastValue] = chanceHistory.value[chanceHistory.value.length - 1];
@@ -228,7 +225,7 @@ const lineChartCode = `<!-- The line draws itself when the chart appears, and ag
 <LineChart :series="[
     { key: 'ada', label: 'Ada', color: 'var(--chart-1)', data: adaHistory },
     { key: 'alan', label: 'Alan', color: 'var(--chart-2)', data: alanHistory }
-]" curve="step" :min="0" :fill="false" :format-y="formatPercent" :format-tooltip-y="value => \`\${value.toFixed(1)}%\`"
+]" curve="step" :min="0" :fill="false" :format-y="formatPercent"
     aria-label="Chance of each option over time" class="h-64 md:h-80" />`;
 
 const listCode = `<ListGroup title="Preferences" hint="Saved as soon as they change.">
@@ -374,7 +371,7 @@ const avatarCode = `<Avatar size="lg" status="online">
 						<CardTitle>Chance of each option</CardTitle>
 					</div>
 					<div class="p-3 md:p-5">
-						<LineChart :series="optionSeries" curve="step" :min="0" :fill="false" :format-y="formatPercent" :format-tooltip-y="formatChance" aria-label="Chance of each option over time" class="h-64 md:h-80" />
+						<LineChart :series="optionSeries" curve="step" :min="0" :fill="false" :format-y="formatPercent" aria-label="Chance of each option over time" class="h-64 md:h-80" />
 					</div>
 				</Card>
 			</div>

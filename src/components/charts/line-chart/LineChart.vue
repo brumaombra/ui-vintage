@@ -42,7 +42,6 @@ const props = withDefaults(defineProps<{
 	formatX?: (timestamp: number) => string;
 	formatY?: (value: number) => string;
 	formatTooltipX?: (timestamp: number) => string;
-	formatTooltipY?: (value: number, context: { key?: string | number; timestamp: number }) => string;
 	locale?: string;
 	timeZone?: string;
 	ariaLabel?: string;
@@ -168,6 +167,9 @@ const xRange = computed(() => {
 	return { first, last: last === first ? first + 1 : last };
 });
 
+// Check if a line is a lone point at the only time of the chart, drawn flat across the whole width (a lone point among other times is only its dot)
+const isFlatLine = (points: LineChartPoint[]) => points.length === 1 && stops.value.length === 1;
+
 // Position of a timestamp and of a value, from 0 to 1 (left to right, bottom to top)
 const xRatio = (timestamp: number) => (timestamp - xRange.value.first) / (xRange.value.last - xRange.value.first);
 const yRatio = (value: number) => (value - yRange.value.low) / (yRange.value.high - yRange.value.low);
@@ -179,17 +181,17 @@ const viewY = (value: number) => (1 - yRatio(value)) * VIEW_SIZE;
 // Build a line: straight segments, or steps that keep each value until the next point
 const buildLinePath = (points: LineChartPoint[]) => {
 	if (!points.length) return '';
-	if (points.length === 1) return `M 0 ${viewY(points[0][1])} H ${VIEW_SIZE}`;
+	if (isFlatLine(points)) return `M 0 ${viewY(points[0][1])} H ${VIEW_SIZE}`;
 	return points.map(([x, y], index) => {
 		if (index === 0) return `M ${viewX(x)} ${viewY(y)}`;
 		return props.curve === 'step' ? `H ${viewX(x)} V ${viewY(y)}` : `L ${viewX(x)} ${viewY(y)}`;
 	}).join(' ');
 };
 
-// Build the area under a line, closed along the bottom
-const buildAreaPath = ({ points, linePath }: { points: LineChartPoint[]; linePath: string }) => linePath ? `${linePath} V ${VIEW_SIZE} H ${points.length === 1 ? 0 : viewX(points[0][0])} Z` : '';
+// Build the area under a line, closed along the bottom (back to where the line starts, the left edge for a flat line)
+const buildAreaPath = ({ points, linePath }: { points: LineChartPoint[]; linePath: string }) => linePath ? `${linePath} V ${VIEW_SIZE} H ${viewX(points[0][0])} Z` : '';
 
-// The lines as drawn: the path of each, the area under it, and its last point (marked with a live dot)
+// The lines as drawn: the path of each, the area under it, and its last point (marked with a dot)
 const drawnLines = computed(() => lines.value.map(line => {
 	const linePath = buildLinePath(line.points);
 	const last = line.points[line.points.length - 1];
@@ -197,14 +199,14 @@ const drawnLines = computed(() => lines.value.map(line => {
 		...line,
 		linePath,
 		areaPath: buildAreaPath({ points: line.points, linePath }),
-		lastPosition: last ? { left: line.points.length === 1 ? 100 : xRatio(last[0]) * 100, top: (1 - yRatio(last[1])) * 100 } : null
+		lastPosition: last ? { left: isFlatLine(line.points) ? 100 : xRatio(last[0]) * 100, top: (1 - yRatio(last[1])) * 100 } : null
 	};
 }));
 
 // The single line of the data (the only line without series)
 const dataLine = computed(() => drawnLines.value[0]);
 
-// The live dots of several lines: one on the last point of each, in its colour
+// The dots of several lines: one on the last point of each, in its colour
 const lastPoints = computed(() => drawnLines.value.flatMap(line => line.lastPosition ? [{ key: line.key, color: line.color, ...line.lastPosition }] : []));
 
 // The state of the drawing, shown in data-state so that tests and scripts can wait for the lines: faded out while a new redrawKey waits for its data, drawing, or drawn
@@ -227,9 +229,6 @@ const formatYValue = (value: number) => props.formatY ? props.formatY(value) : n
 const formatXValue = (timestamp: number) => props.formatX ? props.formatX(timestamp) : new Intl.DateTimeFormat(resolvedLocale.value, { ...(spansHours.value ? { hour: '2-digit', minute: '2-digit' } : { day: 'numeric', month: 'short' }), timeZone: props.timeZone }).format(timestamp);
 const formatTooltipXValue = (timestamp: number) => props.formatTooltipX ? props.formatTooltipX(timestamp) : new Intl.DateTimeFormat(resolvedLocale.value, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: props.timeZone }).format(timestamp);
 
-// Format a value of the tooltip: with its own format when given (which also gets the key of the series and the time), else like the value labels
-const formatTooltipYValue = ({ value, key, timestamp }: { value: number; key?: string | number; timestamp: number }) => props.formatTooltipY ? props.formatTooltipY(value, { key, timestamp }) : formatYValue(value);
-
 // Labels along the time axis, evenly spaced: as many as fit the width (about one every 95px)
 const xTicks = computed(() => {
 	if (stops.value.length < 2) return [];
@@ -249,9 +248,8 @@ const widestYLabel = computed(() => gridValues.value.map(formatYValue).reduce((w
 // The time under the pointer (or chosen with the keyboard)
 const activeTime = computed(() => activeIndex.value === null ? null : stops.value[activeIndex.value] ?? null);
 
-// Read the value a line holds at a time: the value of its step there, or of its segment through it, and none outside the line (a single point is a flat line across the chart)
+// Read the value a line holds at a time: the value of its step there, or of its segment through it, and none outside the line (a lone point only at its own time)
 const readLineValue = ({ points, timestamp }: { points: LineChartPoint[]; timestamp: number }) => {
-	if (points.length === 1) return points[0][1];
 	if (!points.length || timestamp < points[0][0] || timestamp > points[points.length - 1][0]) return null;
 
 	// Find the last point at or before the time (the points are sorted, so a binary search)
@@ -294,8 +292,12 @@ const activeValues = computed<LineChartValue[]>(() => {
 		.sort((first, second) => second.value - first.value);
 });
 
-// The point under the pointer: the active time and the highest value there (the point itself on a single line)
-const activePoint = computed<LineChartPoint | null>(() => activeTime.value === null || !activeValues.value.length ? null : [activeTime.value, activeValues.value[0].value]);
+// The point under the pointer: the point itself on a single line (the caller's own, with anything else it holds), or the active time and the highest value there
+const activePoint = computed<LineChartPoint | null>(() => {
+	if (activeIndex.value === null) return null;
+	if (lines.value.length === 1) return lines.value[0].points[activeIndex.value] ?? null;
+	return activeTime.value === null || !activeValues.value.length ? null : [activeTime.value, activeValues.value[0].value];
+});
 
 // Where the active point is, in percent of the plot
 const activePosition = computed(() => activePoint.value ? { left: xRatio(activePoint.value[0]) * 100, top: (1 - yRatio(activePoint.value[1])) * 100 } : null);
@@ -466,8 +468,8 @@ onBeforeUnmount(stopAnimation);
 						<stop offset="1" stop-color="currentColor" stop-opacity="0.02" />
 					</linearGradient>
 
-					<!-- With several lines, the fill under each one in its colour -->
-					<template v-else>
+					<!-- With several lines, the fill under each one in its colour (none without a fill) -->
+					<template v-else-if="props.fill">
 						<linearGradient v-for="line in drawnLines" :id="line.fillId" :key="line.fillId" x1="0" y1="0" x2="0" y2="1" :style="{ color: line.color }">
 							<stop offset="0" stop-color="currentColor" stop-opacity="0.32" />
 							<stop offset="1" stop-color="currentColor" stop-opacity="0.02" />
@@ -507,12 +509,9 @@ onBeforeUnmount(stopAnimation);
 				<span class="relative block size-2 rounded-full bg-primary" />
 			</span>
 
-			<!-- With several lines, a live dot in the colour of each one, ringed so that dots on the same spot stay apart -->
+			<!-- With several lines, a still dot in the colour of each one (a pulse on every line would be busy), ringed so that dots on the same spot stay apart; it fades in once the lines have reached it -->
 			<template v-else-if="props.showLastPoint && isMultiSeries">
-				<span v-for="point in lastPoints" :key="point.key" data-slot="line-chart-last-point" :data-series="point.key" :class="cn('pointer-events-none absolute -translate-x-1/2 -translate-y-1/2', drawProgress < 1 || isFadedOut ? 'opacity-0' : 'transition-opacity duration-300')" :style="{ left: `${point.left}%`, top: `${point.top}%`, color: point.color }" aria-hidden="true">
-					<span class="absolute inset-0 rounded-full bg-current/40 motion-safe:animate-ping" />
-					<span class="relative block size-2 rounded-full bg-current ring-2 ring-card" />
-				</span>
+				<span v-for="point in lastPoints" :key="point.key" data-slot="line-chart-last-point" :data-series="point.key" :class="cn('pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-current ring-2 ring-card', drawProgress < 1 || isFadedOut ? 'opacity-0' : 'transition-opacity duration-300')" :style="{ left: `${point.left}%`, top: `${point.top}%`, color: point.color }" aria-hidden="true" />
 			</template>
 
 			<!-- Hovered point: guide line and dot (a dot on each line, with several), fading in and out, gliding from point to point -->
@@ -534,14 +533,14 @@ onBeforeUnmount(stopAnimation);
 							<slot name="tooltip" :point="activePoint" :index="activeIndex" :values="activeValues">
 								<div :class="cn('min-w-28 rounded border border-border bg-card px-3 py-2 text-card-foreground shadow-elevated-md', isMultiSeries && 'w-max')">
 									<p class="text-[0.6875rem] text-muted-foreground">{{ formatTooltipXValue(activePoint[0]) }}</p>
-									<p v-if="!isMultiSeries" class="mt-0.5 text-sm font-semibold tabular-nums">{{ formatTooltipYValue({ value: activePoint[1], timestamp: activePoint[0] }) }}</p>
+									<p v-if="!isMultiSeries" class="mt-0.5 text-sm font-semibold tabular-nums">{{ formatYValue(activePoint[1]) }}</p>
 
 									<!-- With several lines: the value of each one at that time, the highest first -->
 									<ul v-else class="mt-1 space-y-0.5 text-xs tabular-nums">
 										<li v-for="row in activeValues" :key="row.key" data-slot="line-chart-tooltip-row" :data-series="row.key" class="flex items-center gap-2">
 											<span class="size-2 shrink-0 rounded-full bg-current" :style="{ color: row.color }" aria-hidden="true" />
 											<span class="max-w-40 min-w-0 flex-1 truncate">{{ row.label }}</span>
-											<span class="shrink-0 font-semibold">{{ formatTooltipYValue({ value: row.value, key: row.key, timestamp: activePoint[0] }) }}</span>
+											<span class="shrink-0 font-semibold">{{ formatYValue(row.value) }}</span>
 										</li>
 									</ul>
 								</div>

@@ -63,6 +63,7 @@ describe('LineChart', () => {
 		const style = wrapper.find('[data-slot="line-chart-last-point"]').attributes('style');
 		expect(Number(style.match(/left: ([\d.]+)%/)[1])).toBeCloseTo(100);
 		expect(Number(style.match(/top: ([\d.]+)%/)[1])).toBeCloseTo(45);
+		expect(wrapper.find('[data-slot="line-chart-last-point"] .motion-safe\\:animate-ping').exists()).toBe(true);
 		await wrapper.setProps({ showLastPoint: false });
 		expect(wrapper.find('[data-slot="line-chart-last-point"]').exists()).toBe(false);
 	});
@@ -120,6 +121,22 @@ describe('LineChart', () => {
 		});
 		await press(wrapper, 'End');
 		expect(wrapper.find('.custom-tooltip').text()).toBe('YES 55');
+	});
+
+	// The tooltip slot gets the point as given, so the extra fields of a point reach it (a copy of the time and value dropped them)
+	it('gives the tooltip slot the point as given', async () => {
+		// Points that carry an id after their time and value
+		const tagged = history.map((point, index) => [...point, `trade-${index}`]);
+		wrapper = await mountSuspended(LineChart, {
+			props: { data: tagged, min: 0, max: 100 },
+			slots: { tooltip: ({ point }) => h('p', { class: 'custom-tooltip' }, `${point.length} ${point[2]}`) }
+		});
+
+		// Expect the id of the first and of the last point
+		await press(wrapper, 'Home');
+		expect(wrapper.find('.custom-tooltip').text()).toBe('3 trade-0');
+		await press(wrapper, 'End');
+		expect(wrapper.find('.custom-tooltip').text()).toBe('3 trade-3');
 	});
 
 	// A long history is thinned before drawing, keeping where it starts and ends

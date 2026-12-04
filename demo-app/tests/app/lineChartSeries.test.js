@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { mountSuspended } from '@nuxt/test-utils/runtime';
 import { h } from 'vue';
 import { LineChart } from '@brumaombra/ui-vintage/line-chart';
@@ -60,9 +60,10 @@ describe('LineChart with series', () => {
 		const fillId = areas[1].attributes('fill').match(/^url\(#(.+)\)$/)[1];
 		expect(wrapper.find(`linearGradient[id="${fillId}"]`).attributes('style')).toBe('color: rgb(0, 128, 0);');
 
-		// Turn the fill off: the lines stay, the areas go
+		// Turn the fill off: the lines stay, the areas and their gradients go
 		await wrapper.setProps({ fill: false });
 		expect(wrapper.findAll('[data-slot="line-chart-area"]')).toHaveLength(0);
+		expect(wrapper.findAll('linearGradient')).toHaveLength(0);
 		expect(wrapper.findAll('[data-slot="line-chart-line"]')).toHaveLength(3);
 	});
 
@@ -102,18 +103,6 @@ describe('LineChart with series', () => {
 		await press(wrapper, 'Escape');
 		expect(wrapper.find('[data-slot="line-chart-tooltip"]').exists()).toBe(false);
 		expect(wrapper.find('[data-slot="line-chart-active-point"]').exists()).toBe(false);
-	});
-
-	// The tooltip has a format of its own, which gets the series and the time (for chances rounded to add up to 100, say)
-	it('formats the values of the tooltip with their series and time', async () => {
-		// Show the last time with a format that names the series
-		const formatTooltipY = vi.fn((value, { key }) => `${key}:${value.toFixed(1)}`);
-		wrapper = await mountSuspended(LineChart, { props: { series: options, formatY: formatPercent, formatTooltipY, animate: false } });
-		await press(wrapper, 'End');
-
-		// Expect the rows in that format, and the format called with the key and the time of each value
-		expect(readRows(wrapper).map(([, text]) => text)).toEqual(['Alanalan:60.0', 'Adaada:20.0', 'Gracegrace:20.0']);
-		expect(formatTooltipY).toHaveBeenCalledWith(60, { key: 'alan', timestamp: times[3] });
 	});
 
 	// The arrow keys stop at each time once, however many lines have a point there
@@ -171,9 +160,55 @@ describe('LineChart with series', () => {
 		expect(dots.map(dot => readPercent(dot, 'top'))).toEqual([80, 40, 80]);
 		expect(dots[1].attributes('style')).toContain('color: rgb(0, 128, 0)');
 
+		// Expect still dots, with no pulsing halo (a pulse on every line was busy)
+		expect(wrapper.find('[data-slot="line-chart-last-point"] *').exists()).toBe(false);
+		expect(dots.every(dot => !dot.classes().includes('motion-safe:animate-ping'))).toBe(true);
+
 		// Turn the dots off
 		await wrapper.setProps({ showLastPoint: false });
 		expect(wrapper.find('[data-slot="line-chart-last-point"]').exists()).toBe(false);
+	});
+
+	// A line of a single point among other times used to run across the whole chart, with its dot at the right edge and a value in the tooltip at every time
+	it('draws a line of a single point at its own time', async () => {
+		// A line over three days, and a line with a single point on the middle day
+		const series = [
+			{ key: 'long', label: 'Long', data: [[times[0], 10], [times[1], 20], [times[2], 30]] },
+			{ key: 'lone', label: 'Lone', data: [[times[1], 50]] }
+		];
+		wrapper = await mountSuspended(LineChart, { props: { series, min: 0, max: 100, formatY: formatPercent, animate: false } });
+
+		// Expect the lone line to start and end at its point, with its dot there
+		expect(wrapper.findAll('[data-slot="line-chart-line"]').map(line => line.attributes('d'))).toEqual(['M 0 900 L 500 800 L 1000 700', 'M 500 500']);
+		const dots = wrapper.findAll('[data-slot="line-chart-last-point"]');
+		expect(dots.map(dot => readPercent(dot, 'left'))).toEqual([100, 50]);
+		expect(dots.map(dot => readPercent(dot, 'top'))).toEqual([70, 50]);
+
+		// Expect the lone line in the tooltip only at its time
+		await press(wrapper, 'Home');
+		expect(readRows(wrapper)).toEqual([['long', 'Long10%']]);
+		await press(wrapper, 'ArrowRight');
+		expect(readRows(wrapper)).toEqual([['lone', 'Lone50%'], ['long', 'Long20%']]);
+		await press(wrapper, 'End');
+		expect(readRows(wrapper)).toEqual([['long', 'Long30%']]);
+	});
+
+	// With a single time in the whole chart, each line is flat across it, as a single point of data is
+	it('draws flat lines when the chart has a single time', async () => {
+		// Two lines with their only point at the same time
+		const series = [
+			{ key: 'first', label: 'First', data: [[times[0], 10]] },
+			{ key: 'second', label: 'Second', data: [[times[0], 50]] }
+		];
+		wrapper = await mountSuspended(LineChart, { props: { series, min: 0, max: 100, formatY: formatPercent, animate: false } });
+
+		// Expect each line across the chart, with its dot at the right edge
+		expect(wrapper.findAll('[data-slot="line-chart-line"]').map(line => line.attributes('d'))).toEqual(['M 0 900 H 1000', 'M 0 500 H 1000']);
+		expect(wrapper.findAll('[data-slot="line-chart-last-point"]').map(dot => readPercent(dot, 'left'))).toEqual([100, 100]);
+
+		// Expect both lines in the tooltip
+		await press(wrapper, 'End');
+		expect(readRows(wrapper)).toEqual([['second', 'Second50%'], ['first', 'First10%']]);
 	});
 
 	// Without a min and a max, the range covers every line
