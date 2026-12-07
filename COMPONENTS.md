@@ -4357,8 +4357,10 @@ import type { BlogPostData, BlogCategoryData, BlogTagData } from '@brumaombra/ui
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `to` *(required)* | `string` |  |
+| `to` | `string` | `undefined` |
 | `label` *(required)* | `string` |  |
+| `icon` | `HugeiconsIconDefinition` | `ArrowRight01Icon` |
+| `class` | `HTMLAttributes['class']` | `undefined` |
 
 #### Functions, constants, and types
 
