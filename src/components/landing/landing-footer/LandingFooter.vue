@@ -5,7 +5,7 @@ import { HugeiconsIcon } from '@hugeicons/vue';
 import { computed, type HTMLAttributes } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { cn } from '../../../lib/utils';
-import type { HeadingLevel } from '../../../lib/common-types';
+import type { HeadingLevel, HugeiconsIconDefinition } from '../../../lib/common-types';
 
 // Footer link (the path is localized by the link, external URLs work too)
 export interface LandingFooterLink {
@@ -21,6 +21,14 @@ export interface LandingFooterSection {
 	links: LandingFooterLink[];
 }
 
+// Social profile, shown as a squared icon link under the description (the label is its accessible name and tooltip)
+export interface LandingFooterSocialLink {
+	id: string;
+	label: string;
+	href: string;
+	icon: HugeiconsIconDefinition;
+}
+
 // Props
 const props = withDefaults(defineProps<{
 	appName: string;
@@ -30,6 +38,7 @@ const props = withDefaults(defineProps<{
 	logoClass?: HTMLAttributes['class'];
 	appDescription?: string;
 	sections?: LandingFooterSection[];
+	socialLinks?: LandingFooterSocialLink[];
 	authorName?: string;
 	authorLink?: string;
 	year?: number;
@@ -47,6 +56,7 @@ const props = withDefaults(defineProps<{
 	appLinkTo: '/',
 	appDescription: '',
 	sections: () => [],
+	socialLinks: () => [],
 	authorName: '',
 	authorLink: '',
 	year: () => new Date().getFullYear(),
@@ -94,6 +104,15 @@ const hasDarkLogo = computed(() => darkLogo.value !== lightLogo.value);
 					<p v-if="props.appDescription" class="max-w-sm text-xs md:text-sm leading-relaxed text-muted-foreground">
 						{{ props.appDescription }}
 					</p>
+
+					<!-- Social profiles (squared icon links, opened in a separate, unlinked tab) -->
+					<ul v-if="props.socialLinks.length" class="mt-5 flex flex-wrap items-center gap-2">
+						<li v-for="link in props.socialLinks" :key="link.id">
+							<a :href="link.href" target="_blank" rel="noopener noreferrer" :aria-label="link.label" :title="link.label" class="flex size-9 items-center justify-center rounded border border-primary/25 bg-primary/10 text-primary transition-colors duration-150 hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/45">
+								<HugeiconsIcon :icon="link.icon" class="size-5" aria-hidden="true" />
+							</a>
+						</li>
+					</ul>
 				</div>
 
 				<!-- Single link section -->

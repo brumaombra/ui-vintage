@@ -3682,7 +3682,7 @@ All landing layout parts in one entry point (shell, navbar, content, footer).
 
 ```ts
 import { LandingContent, LandingShell, LandingNavbar, LandingFooter } from '@brumaombra/ui-vintage/landing';
-import type { LandingNavbarLink, LandingFooterLink, LandingFooterSection } from '@brumaombra/ui-vintage/landing';
+import type { LandingNavbarLink, LandingFooterLink, LandingFooterSection, LandingFooterSocialLink } from '@brumaombra/ui-vintage/landing';
 ```
 
 #### `LandingContent`
@@ -3731,6 +3731,7 @@ import type { LandingNavbarLink, LandingFooterLink, LandingFooterSection } from 
 | `logoClass` | `HTMLAttributes['class']` |  |
 | `appDescription` | `string` | `''` |
 | `sections` | `LandingFooterSection[]` | `[]` |
+| `socialLinks` | `LandingFooterSocialLink[]` | `[]` |
 | `authorName` | `string` | `''` |
 | `authorLink` | `string` | `''` |
 | `year` | `number` | `new Date().getFullYear()` |
@@ -3767,6 +3768,12 @@ interface LandingFooterSection {
     title: string;
     links: LandingFooterLink[];
 }
+interface LandingFooterSocialLink {
+    id: string;
+    label: string;
+    href: string;
+    icon: HugeiconsIconDefinition;
+}
 ```
 
 ---
@@ -3792,7 +3799,7 @@ Landing footer with link sections, app description, and author credit.
 
 ```ts
 import { LandingFooter } from '@brumaombra/ui-vintage/landing-footer';
-import type { LandingFooterLink, LandingFooterSection } from '@brumaombra/ui-vintage/landing-footer';
+import type { LandingFooterLink, LandingFooterSection, LandingFooterSocialLink } from '@brumaombra/ui-vintage/landing-footer';
 ```
 
 #### `LandingFooter`
@@ -3806,6 +3813,7 @@ import type { LandingFooterLink, LandingFooterSection } from '@brumaombra/ui-vin
 | `logoClass` | `HTMLAttributes['class']` |  |
 | `appDescription` | `string` | `''` |
 | `sections` | `LandingFooterSection[]` | `[]` |
+| `socialLinks` | `LandingFooterSocialLink[]` | `[]` |
 | `authorName` | `string` | `''` |
 | `authorLink` | `string` | `''` |
 | `year` | `number` | `new Date().getFullYear()` |
@@ -3831,6 +3839,12 @@ interface LandingFooterSection {
     id: string;
     title: string;
     links: LandingFooterLink[];
+}
+interface LandingFooterSocialLink {
+    id: string;
+    label: string;
+    href: string;
+    icon: HugeiconsIconDefinition;
 }
 ```
 
