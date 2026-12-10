@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import DashboardSquare01Icon from '@hugeicons/core-free-icons/DashboardSquare01Icon';
+import GithubIcon from '@hugeicons/core-free-icons/GithubIcon';
 import { HugeiconsIcon } from '@hugeicons/vue';
 import { Button } from '@brumaombra/ui-vintage/button';
 import { LandingContent, LandingFooter, LandingNavbar, LandingShell } from '@brumaombra/ui-vintage/landing';
@@ -59,6 +60,14 @@ const footerSections = computed(() => [{
 	}]
 }]);
 
+// Social profiles under the footer description
+const footerSocialLinks = [{
+	id: 'github',
+	label: 'GitHub',
+	href: 'https://github.com/brumaombra/ui-vintage',
+	icon: GithubIcon
+}];
+
 // Apply a selected language
 const handleSelectLanguage = async language => {
 	await setLocale(language);
@@ -115,6 +124,7 @@ const handleSelectLanguage = async language => {
 				app-link-to="/blog"
 				:app-description="t('blog.footerDescription')"
 				:sections="footerSections"
+				:social-links="footerSocialLinks"
 				author-name="Bruma"
 				author-link="https://brumaombra.com" />
 		</template>

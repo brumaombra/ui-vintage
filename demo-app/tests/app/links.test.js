@@ -35,6 +35,19 @@ describe('library links', () => {
 		expect(wrapper.find('a[href="https://github.com/brumaombra"]').attributes('target')).toBe('_blank');
 	});
 
+	// Social profiles open in a new tab and are named for screen readers, since they show only an icon
+	it('renders the footer social links as named icon links in a new tab', async () => {
+		// Render the footer with one social profile
+		const socialLinks = [{ id: 'youtube', label: 'Acme on YouTube', href: 'https://www.youtube.com/@acme', icon: [['path', { d: 'M0 0h1' }]] }];
+		const wrapper = await mountSuspended(LandingFooter, { props: { appName: 'Acme', socialLinks } });
+
+		// Expect the link with its accessible name, opened in a separate, unlinked tab
+		const link = wrapper.find('a[href="https://www.youtube.com/@acme"]');
+		expect(link.attributes('aria-label')).toBe('Acme on YouTube');
+		expect(link.attributes('target')).toBe('_blank');
+		expect(link.attributes('rel')).toBe('noopener noreferrer');
+	});
+
 	// The navbar logo used to link to the unprefixed home page
 	it('localizes the navbar home link', async () => {
 		const wrapper = await mountInItalian(LandingNavbar, { appName: 'Acme', appLinkTo: '/blog' });
