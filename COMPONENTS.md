@@ -16,7 +16,7 @@ This file lists every public entry point of the package with its components, pro
 ## Contents
 
 - **Actions:** [action-bar](#brumaombraui-vintageaction-bar), [button](#brumaombraui-vintagebutton), [dropdown-menu](#brumaombraui-vintagedropdown-menu), [kbd](#brumaombraui-vintagekbd), [load-more-button](#brumaombraui-vintageload-more-button), [support-button](#brumaombraui-vintagesupport-button), [text-link](#brumaombraui-vintagetext-link), [toggle-group](#brumaombraui-vintagetoggle-group)
-- **Forms:** [calendar](#brumaombraui-vintagecalendar), [checkbox](#brumaombraui-vintagecheckbox), [combobox](#brumaombraui-vintagecombobox), [date-picker](#brumaombraui-vintagedate-picker), [date-time-picker](#brumaombraui-vintagedate-time-picker), [field](#brumaombraui-vintagefield), [file-dropzone](#brumaombraui-vintagefile-dropzone), [inline-date-picker](#brumaombraui-vintageinline-date-picker), [input](#brumaombraui-vintageinput), [label](#brumaombraui-vintagelabel), [native-select](#brumaombraui-vintagenative-select), [number-field](#brumaombraui-vintagenumber-field), [pin-input](#brumaombraui-vintagepin-input), [radio-group](#brumaombraui-vintageradio-group), [select](#brumaombraui-vintageselect), [slider](#brumaombraui-vintageslider), [slider-form-component](#brumaombraui-vintageslider-form-component), [switch](#brumaombraui-vintageswitch), [switch-form-component](#brumaombraui-vintageswitch-form-component), [tags-input](#brumaombraui-vintagetags-input), [textarea](#brumaombraui-vintagetextarea), [time-picker](#brumaombraui-vintagetime-picker), [time-wheel](#brumaombraui-vintagetime-wheel)
+- **Forms:** [calendar](#brumaombraui-vintagecalendar), [checkbox](#brumaombraui-vintagecheckbox), [combobox](#brumaombraui-vintagecombobox), [date-picker](#brumaombraui-vintagedate-picker), [date-time-picker](#brumaombraui-vintagedate-time-picker), [field](#brumaombraui-vintagefield), [file-dropzone](#brumaombraui-vintagefile-dropzone), [inline-date-picker](#brumaombraui-vintageinline-date-picker), [input](#brumaombraui-vintageinput), [label](#brumaombraui-vintagelabel), [multi-select](#brumaombraui-vintagemulti-select), [native-select](#brumaombraui-vintagenative-select), [number-field](#brumaombraui-vintagenumber-field), [pin-input](#brumaombraui-vintagepin-input), [radio-group](#brumaombraui-vintageradio-group), [select](#brumaombraui-vintageselect), [slider](#brumaombraui-vintageslider), [slider-form-component](#brumaombraui-vintageslider-form-component), [switch](#brumaombraui-vintageswitch), [switch-form-component](#brumaombraui-vintageswitch-form-component), [tags-input](#brumaombraui-vintagetags-input), [textarea](#brumaombraui-vintagetextarea), [time-picker](#brumaombraui-vintagetime-picker), [time-wheel](#brumaombraui-vintagetime-wheel)
 - **Data display:** [animated-number](#brumaombraui-vintageanimated-number), [avatar](#brumaombraui-vintageavatar), [badge](#brumaombraui-vintagebadge), [card](#brumaombraui-vintagecard), [card-grid](#brumaombraui-vintagecard-grid), [chip](#brumaombraui-vintagechip), [data-list](#brumaombraui-vintagedata-list), [data-table](#brumaombraui-vintagedata-table), [info-card](#brumaombraui-vintageinfo-card), [line-chart](#brumaombraui-vintageline-chart), [list](#brumaombraui-vintagelist), [progress](#brumaombraui-vintageprogress), [progress-component](#brumaombraui-vintageprogress-component), [scroll-area](#brumaombraui-vintagescroll-area), [separator](#brumaombraui-vintageseparator), [single-value-card](#brumaombraui-vintagesingle-value-card), [skeleton](#brumaombraui-vintageskeleton), [stat-strip](#brumaombraui-vintagestat-strip), [table](#brumaombraui-vintagetable)
 - **Navigation:** [accordion](#brumaombraui-vintageaccordion), [bottom-nav](#brumaombraui-vintagebottom-nav), [breadcrumb](#brumaombraui-vintagebreadcrumb), [collapsible](#brumaombraui-vintagecollapsible), [pagination](#brumaombraui-vintagepagination), [pull-to-refresh](#brumaombraui-vintagepull-to-refresh), [sidebar](#brumaombraui-vintagesidebar), [stepper](#brumaombraui-vintagestepper), [tabs](#brumaombraui-vintagetabs)
 - **Overlays:** [alert-dialog](#brumaombraui-vintagealert-dialog), [command](#brumaombraui-vintagecommand), [dialog](#brumaombraui-vintagedialog), [hover-card](#brumaombraui-vintagehover-card), [option-picker-dialog](#brumaombraui-vintageoption-picker-dialog), [popover](#brumaombraui-vintagepopover), [responsive-dialog](#brumaombraui-vintageresponsive-dialog), [sheet](#brumaombraui-vintagesheet), [tooltip](#brumaombraui-vintagetooltip)
@@ -924,6 +924,51 @@ import { Label } from '@brumaombra/ui-vintage/label';
 - **Props:** `class`.
 - **Also accepts** all props of Reka `LabelProps`.
 - **Slots:** `default`.
+
+---
+
+### `@brumaombra/ui-vintage/multi-select`
+
+Select for several options of a short list, such as filters. The field shows the first picked label and a `+N` count of the others (the placeholder when nothing is picked); each row has a check box, the list stays open while picking and ends with a Clear row (`clearable`, on by default). `v-model` is the array of picked `value`s, in any order. For a long list that needs search, use `ComboboxSelect` with `multiple`.
+
+```ts
+import { MultiSelect } from '@brumaombra/ui-vintage/multi-select';
+import type { MultiSelectOption, MultiSelectValue } from '@brumaombra/ui-vintage/multi-select';
+```
+
+```vue
+<MultiSelect v-model="filters" :options="[{ value: 'plan', label: 'A savings plan' }, { value: 'web', label: 'A web platform' }]" placeholder="All brokers" />
+<MultiSelect v-model="topics" :options="topicOptions" :icon="FilterHorizontalIcon" size="sm" />
+```
+
+#### `MultiSelect`
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `modelValue` | `MultiSelectValue[]` | `[]` |
+| `options` *(required)* | `MultiSelectOption[]` |  |
+| `placeholder` | `string` |  |
+| `icon` | `HugeiconsIconDefinition \| null` | `null` |
+| `clearable` | `boolean` | `true` |
+| `disabled` | `boolean` | `false` |
+| `size` | `'sm' \| 'default'` | `'default'` |
+| `class` | `HTMLAttributes['class']` |  |
+| `contentClass` | `HTMLAttributes['class']` |  |
+
+- **Emits:** `update:modelValue` (value: MultiSelectValue[]).
+
+#### Functions, constants, and types
+
+```ts
+interface MultiSelectOption {
+    value: MultiSelectValue;
+    label: string;
+    description?: string;
+    icon?: HugeiconsIconDefinition;
+    disabled?: boolean;
+}
+type MultiSelectValue = string | number
+```
 
 ---
 

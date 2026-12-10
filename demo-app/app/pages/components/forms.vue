@@ -16,6 +16,7 @@ import { Button } from '@brumaombra/ui-vintage/button';
 import { Avatar, AvatarFallback } from '@brumaombra/ui-vintage/avatar';
 import { Checkbox, CheckboxCard, CheckboxGroup } from '@brumaombra/ui-vintage/checkbox';
 import { ComboboxSelect } from '@brumaombra/ui-vintage/combobox';
+import { MultiSelect } from '@brumaombra/ui-vintage/multi-select';
 import { DatePicker } from '@brumaombra/ui-vintage/date-picker';
 import { DateTimePicker } from '@brumaombra/ui-vintage/date-time-picker';
 import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@brumaombra/ui-vintage/field';
@@ -59,6 +60,13 @@ const selectedRegion = computed(() => regionOptions.find(option => option.value 
 // Combobox
 const framework = ref<string | null>('nuxt');
 const stack = ref<string[]>(['vue', 'tailwind']);
+const pickedFilters = ref<string[]>(['plan']);
+const filterOptions = [
+	{ value: 'plan', label: 'A savings plan' },
+	{ value: 'bank', label: 'A bank account' },
+	{ value: 'noCustody', label: 'No custody fee', description: 'Nothing to pay to hold your shares' },
+	{ value: 'web', label: 'A web platform' }
+];
 const frameworkOptions = [
 	{ value: 'nuxt', label: 'Nuxt', description: 'The intuitive Vue framework', icon: Rocket01Icon },
 	{ value: 'vue', label: 'Vue', description: 'Progressive JavaScript framework', icon: CodeIcon },
@@ -134,6 +142,7 @@ const textFieldCode = `<Field>
     </FieldContent>
 </Field>`;
 
+const multiSelectCode = `<MultiSelect v-model="filters" :options="options" placeholder="All brokers" />`;
 const comboboxCode = `<ComboboxSelect v-model="framework" :options="options" />
 <ComboboxSelect v-model="stack" :options="options" multiple placeholder="Pick your stack" />`;
 
@@ -264,6 +273,20 @@ const dropzoneCode = `<FileDropzone v-model="files" accept="image/*,.pdf" :max-s
 				<Field>
 					<FieldLabel>Your stack</FieldLabel>
 					<ComboboxSelect v-model="stack" :options="frameworkOptions" multiple placeholder="Pick your stack" />
+				</Field>
+			</div>
+		</DemoSection>
+
+		<!-- Multi select -->
+		<DemoSection id="multi-select" title="Multi select" badge="New" description="Several options from a short list, such as filters: check boxes that draw themselves, the list stays open while you pick, and the field counts the extra picks." :code="multiSelectCode">
+			<div class="grid gap-6 md:grid-cols-2">
+				<Field>
+					<FieldLabel>Show only brokers with</FieldLabel>
+					<MultiSelect v-model="pickedFilters" :options="filterOptions" placeholder="All brokers" />
+				</Field>
+				<Field>
+					<FieldLabel>Small, nothing picked</FieldLabel>
+					<MultiSelect :options="filterOptions" size="sm" />
 				</Field>
 			</div>
 		</DemoSection>

@@ -196,6 +196,9 @@
 			"searchPlaceholder": "Поиск...",
 			"empty": "Ничего не найдено."
 		},
+		"multiSelect": {
+			"placeholder": "Выберите варианты"
+		},
 		"avatar": {
 			"status": {
 				"online": "В сети",

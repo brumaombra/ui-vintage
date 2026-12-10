@@ -97,6 +97,7 @@
 		"./loading-state-card": "./src/components/loading-state-card/index.ts",
 		"./message-dialog": "./src/components/message-dialog/index.ts",
 		"./message-toast": "./src/components/message-toast/index.ts",
+		"./multi-select": "./src/components/ui/multi-select/index.ts",
 		"./native-select": "./src/components/ui/native-select/index.ts",
 		"./number-field": "./src/components/ui/number-field/index.ts",
 		"./option-picker-dialog": "./src/components/option-picker-dialog/index.ts",

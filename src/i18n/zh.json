@@ -196,6 +196,9 @@
 			"searchPlaceholder": "搜索...",
 			"empty": "未找到结果。"
 		},
+		"multiSelect": {
+			"placeholder": "选择选项"
+		},
 		"avatar": {
 			"status": {
 				"online": "在线",
