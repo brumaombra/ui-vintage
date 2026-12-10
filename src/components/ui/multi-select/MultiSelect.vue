@@ -10,6 +10,11 @@ import type { HugeiconsIconDefinition } from '../../../lib/common-types';
 import { Select, SelectContent, SelectItemContent, SelectSeparator, SelectTrigger } from '../select';
 import type { MultiSelectOption, MultiSelectValue } from './types';
 
+// Attributes (aria-labelledby, id...) go to the field, not the invisible root
+defineOptions({
+	inheritAttrs: false
+});
+
 // Props
 const props = withDefaults(defineProps<{
 	modelValue?: MultiSelectValue[];
@@ -60,7 +65,7 @@ const handleClear = () => {
 <template>
 	<Select :model-value="props.modelValue" multiple :disabled="props.disabled" @update:model-value="handleUpdate">
 		<!-- Field: the first picked label and a count of the others, or the placeholder -->
-		<SelectTrigger :size="props.size" data-slot="multi-select" :class="cn('w-full', props.class)">
+		<SelectTrigger v-bind="$attrs" :size="props.size" data-slot="multi-select" :class="cn('w-full', props.class)">
 			<span data-slot="multi-select-value" class="flex min-w-0 flex-1 items-center gap-2 text-left">
 				<HugeiconsIcon v-if="props.icon" :icon="props.icon" class="size-4" />
 				<span class="min-w-0 truncate">{{ firstLabel ?? placeholderText }}</span>

@@ -40,3 +40,15 @@ describe('MultiSelect', () => {
 		expect(wrapper.find('[data-slot="multi-select-count"]').text()).toBe('+1');
 	});
 });
+
+// Attributes such as aria-labelledby name the field
+describe('MultiSelect attributes', () => {
+	// The field gets the attributes passed to the component
+	it('passes its attributes to the field', async () => {
+		// Mount with a label id
+		const wrapper = await mountSuspended(MultiSelect, { props: { options: OPTIONS }, attrs: { 'aria-labelledby': 'topics-label' } });
+
+		// Expect the trigger to carry it
+		expect(wrapper.find('[data-slot="multi-select"]').attributes('aria-labelledby')).toBe('topics-label');
+	});
+});
