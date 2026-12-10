@@ -4462,7 +4462,8 @@ interface BlogTagData {
 Prose components for Nuxt Content (MDC): code blocks highlighted with shiki, terminals, lists, tables, flows, and dividers.
 
 ```ts
-import { Terminal, CodeBlock, ProsePre, BlogList, BlogTable, Flow, ProseHr, ProseImg, BlogQuote } from '@brumaombra/ui-vintage/content';
+import { Terminal, CodeBlock, ProsePre, BlogList, BlogListItem, BlogTable, Flow, ProseHr, ProseImg, BlogQuote } from '@brumaombra/ui-vintage/content';
+import type { BlogListVariant } from '@brumaombra/ui-vintage/content';
 ```
 
 #### `Terminal`
@@ -4498,7 +4499,14 @@ import { Terminal, CodeBlock, ProsePre, BlogList, BlogTable, Flow, ProseHr, Pros
 | Prop | Type | Default |
 | --- | --- | --- |
 | `items` | `string[]` | `[]` |
-| `variant` | `'circle' \| 'checkmark' \| 'numbered' \| 'cross'` | `'checkmark'` |
+| `variant` | `BlogListVariant` | `'checkmark'` |
+
+- **Slots:** `default`.
+
+#### `BlogListItem`
+
+- **Props:** none.
+- **Slots:** `default`.
 
 #### `BlogTable`
 
@@ -4540,6 +4548,12 @@ import { Terminal, CodeBlock, ProsePre, BlogList, BlogTable, Flow, ProseHr, Pros
 | `author` | `string` | `''` |
 
 - **Slots:** `default`.
+
+#### Functions, constants, and types
+
+```ts
+type BlogListVariant = 'circle' | 'checkmark' | 'numbered' | 'cross'
+```
 
 ---
 
