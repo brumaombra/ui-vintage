@@ -196,6 +196,9 @@
 			"searchPlaceholder": "Pesquisar...",
 			"empty": "Nenhum resultado encontrado."
 		},
+		"multiSelect": {
+			"placeholder": "Selecione opções"
+		},
 		"avatar": {
 			"status": {
 				"online": "Online",

@@ -152,6 +152,13 @@ export const entries = {
 <ComboboxSelect v-model="framework" :options="[{ value: 'nuxt', label: 'Nuxt', description: 'The Vue framework' }]" placeholder="Search frameworks" />
 <ComboboxSelect v-model="stack" :options="options" multiple placeholder="Pick your stack" />`
 	},
+	'multi-select': {
+		category: 'forms',
+		description: 'Select for several options of a short list, such as filters. The field shows the first picked label and a `+N` count of the others (the placeholder when nothing is picked); each row has a check box, the list stays open while picking and ends with a Clear row (`clearable`, on by default). `v-model` is the array of picked `value`s, in any order. For a long list that needs search, use `ComboboxSelect` with `multiple`.',
+		example: `
+<MultiSelect v-model="filters" :options="[{ value: 'plan', label: 'A savings plan' }, { value: 'web', label: 'A web platform' }]" placeholder="All brokers" />
+<MultiSelect v-model="topics" :options="topicOptions" :icon="FilterHorizontalIcon" size="sm" />`
+	},
 	'checkbox': {
 		category: 'forms',
 		description: 'Checkbox with a self-drawing check mark. `v-model` accepts `true`, `false`, or `\'indeterminate\'`. To pick several items from a list, use `CheckboxCard` rows (icon, label, description, the checkbox on the right; a tap anywhere on the card toggles it) inside a `CheckboxGroup`, whose `v-model` is the array of checked `value`s. A `CheckboxCard` on its own takes a boolean `v-model`. The `icon` slot of a card replaces its icon tile with your own visual, centered in the same 36px (an `Avatar` with `size="sm"`, a `LanguageFlag` with `size="lg"`, or a 32px logo), and a list of cards sits closer together than plain checkboxes.',

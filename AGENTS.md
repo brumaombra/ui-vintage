@@ -15,6 +15,7 @@ Search it (for example for `` ### `@brumaombra/ui-vintage/ ``, a component name,
 Before writing a custom component, check the catalog's contents list. Common mappings:
 
 - Searchable select → `combobox` (`ComboboxSelect`); plain select → `select`.
+- Filter a list by several options at once, or pick several items from a short list inside a form → `multi-select` (`MultiSelect`); never a `ToggleGroup` of `type="multiple"` as a filter bar.
 - Table with sorting or selection → `data-table`; KPI tiles → `single-value-card`; a compact row of numbers → `stat-strip`; a value over time → `line-chart` (an SVG chart, no charting library).
 - Pick one item from a list (a language, a theme, a category, any setting with a few choices) → `option-picker-dialog` (`OptionPickerDialog`), opened from a `ListRow` that shows the current value; never build your own picker list.
 - Pick several items from a list (friends to invite, add-ons, interests) → `checkbox` (`CheckboxGroup` of `CheckboxCard`s, the whole card toggles); never hand-style a card around a `Checkbox`.
