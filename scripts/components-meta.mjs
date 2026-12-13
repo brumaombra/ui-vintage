@@ -741,6 +741,12 @@ setBusy(true, { label: 'Creating...', variant: 'fullscreen', mark: AppLogoMark }
 		category: 'content',
 		description: 'Prose components for Nuxt Content (MDC): code blocks highlighted with shiki, terminals, lists, tables, flows, and dividers.'
 	},
+	'youtube-video': {
+		category: 'content',
+		description: 'A YouTube video that keeps the page fast: only its thumbnail loads with the page (resized to WebP by Nuxt Image, lazy unless `priority`), and the player loads from the privacy-enhanced youtube-nocookie.com domain when the play button is pressed, then plays at once. Hovering or focusing the button opens the connections to the player beforehand. Without JavaScript the button is a link to the video on YouTube. The module allows `img.youtube.com` in Nuxt Image for the thumbnails; pass `thumbnail` for an image of your own (a video with no HD thumbnail on YouTube). Set `priority` on a video at the top of the page.',
+		example: `
+<YouTubeVideo video-id="dQw4w9WgXcQ" title="How compound interest works" priority />`
+	},
 
 	/*********************** Utilities ***********************/
 

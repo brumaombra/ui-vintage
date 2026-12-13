@@ -142,6 +142,13 @@ export default defineNuxtModule({
 		}
 	},
 
+	// Nuxt Image may resize the YouTube thumbnails of YouTubeVideo (merged into the app's own domains before Nuxt Image starts, whatever the order of the modules)
+	moduleDependencies: {
+		'@nuxt/image': {
+			defaults: { domains: ['img.youtube.com'] }
+		}
+	},
+
 	// Default options
 	defaults: {
 		scanAllComponents: false, // Let Tailwind scan every library file, instead of only the ones the app imports

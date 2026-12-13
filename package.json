@@ -137,7 +137,8 @@
 		"./title-highlight": "./src/components/title-highlight/index.ts",
 		"./toggle-group": "./src/components/ui/toggle-group/index.ts",
 		"./tooltip": "./src/components/ui/tooltip/index.ts",
-		"./utils": "./src/lib/utils.ts"
+		"./utils": "./src/lib/utils.ts",
+		"./youtube-video": "./src/components/youtube-video/index.ts"
 	},
 	"sideEffects": [
 		"**/*.css"

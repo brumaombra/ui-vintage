@@ -252,6 +252,9 @@
 			"fullText": "Полный текст",
 			"expandAll": "Развернуть всё",
 			"collapseAll": "Свернуть всё"
+		},
+		"youtubeVideo": {
+			"play": "Воспроизвести видео: {title}"
 		}
 	}
 }

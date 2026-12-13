@@ -22,7 +22,7 @@ This file lists every public entry point of the package with its components, pro
 - **Overlays:** [alert-dialog](#brumaombraui-vintagealert-dialog), [command](#brumaombraui-vintagecommand), [dialog](#brumaombraui-vintagedialog), [hover-card](#brumaombraui-vintagehover-card), [option-picker-dialog](#brumaombraui-vintageoption-picker-dialog), [popover](#brumaombraui-vintagepopover), [responsive-dialog](#brumaombraui-vintageresponsive-dialog), [sheet](#brumaombraui-vintagesheet), [tooltip](#brumaombraui-vintagetooltip)
 - **Feedback:** [alert](#brumaombraui-vintagealert), [busy](#brumaombraui-vintagebusy), [busy-indicator](#brumaombraui-vintagebusy-indicator), [confirm-dialog](#brumaombraui-vintageconfirm-dialog), [cookie-consent](#brumaombraui-vintagecookie-consent), [empty-state-card](#brumaombraui-vintageempty-state-card), [haptics](#brumaombraui-vintagehaptics), [loading-state-card](#brumaombraui-vintageloading-state-card), [message-dialog](#brumaombraui-vintagemessage-dialog), [message-toast](#brumaombraui-vintagemessage-toast), [spinner](#brumaombraui-vintagespinner)
 - **Layouts and app shell:** [background-grid](#brumaombraui-vintagebackground-grid), [dashboard-shell](#brumaombraui-vintagedashboard-shell), [error-page](#brumaombraui-vintageerror-page), [landing](#brumaombraui-vintagelanding), [landing-content](#brumaombraui-vintagelanding-content), [landing-footer](#brumaombraui-vintagelanding-footer), [landing-navbar](#brumaombraui-vintagelanding-navbar), [landing-shell](#brumaombraui-vintagelanding-shell), [language-flag](#brumaombraui-vintagelanguage-flag), [language-selector](#brumaombraui-vintagelanguage-selector), [legal-document](#brumaombraui-vintagelegal-document), [page-header](#brumaombraui-vintagepage-header), [section-title](#brumaombraui-vintagesection-title), [theme-selector](#brumaombraui-vintagetheme-selector)
-- **Content and blog:** [blog](#brumaombraui-vintageblog), [content](#brumaombraui-vintagecontent), [title-highlight](#brumaombraui-vintagetitle-highlight)
+- **Content and blog:** [blog](#brumaombraui-vintageblog), [content](#brumaombraui-vintagecontent), [title-highlight](#brumaombraui-vintagetitle-highlight), [youtube-video](#brumaombraui-vintageyoutube-video)
 - **Utilities and types:** [common-types](#brumaombraui-vintagecommon-types), [utils](#brumaombraui-vintageutils)
 
 ## Actions
@@ -4580,6 +4580,32 @@ import { TitleHighlight } from '@brumaombra/ui-vintage/title-highlight';
 | `class` | `HTMLAttributes['class']` |  |
 
 - **Slots:** `default`.
+
+---
+
+### `@brumaombra/ui-vintage/youtube-video`
+
+A YouTube video that keeps the page fast: only its thumbnail loads with the page (resized to WebP by Nuxt Image, lazy unless `priority`), and the player loads from the privacy-enhanced youtube-nocookie.com domain when the play button is pressed, then plays at once. Hovering or focusing the button opens the connections to the player beforehand. Without JavaScript the button is a link to the video on YouTube. The module allows `img.youtube.com` in Nuxt Image for the thumbnails; pass `thumbnail` for an image of your own (a video with no HD thumbnail on YouTube). Set `priority` on a video at the top of the page.
+
+```ts
+import { YouTubeVideo } from '@brumaombra/ui-vintage/youtube-video';
+```
+
+```vue
+<YouTubeVideo video-id="dQw4w9WgXcQ" title="How compound interest works" priority />
+```
+
+#### `YouTubeVideo`
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `videoId` *(required)* | `string` |  |
+| `title` *(required)* | `string` |  |
+| `thumbnail` | `string` | `''` |
+| `thumbnailAlt` | `string` | `''` |
+| `start` | `number` | `0` |
+| `priority` | `boolean` | `false` |
+| `class` | `HTMLAttributes['class']` |  |
 
 ## Utilities and types
 

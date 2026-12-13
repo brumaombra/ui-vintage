@@ -252,6 +252,9 @@
 			"fullText": "Der vollständige Text",
 			"expandAll": "Alle aufklappen",
 			"collapseAll": "Alle zuklappen"
+		},
+		"youtubeVideo": {
+			"play": "Video abspielen: {title}"
 		}
 	}
 }
