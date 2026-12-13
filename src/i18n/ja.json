@@ -252,6 +252,9 @@
 			"fullText": "全文",
 			"expandAll": "すべて開く",
 			"collapseAll": "すべて閉じる"
+		},
+		"youtubeVideo": {
+			"play": "動画を再生: {title}"
 		}
 	}
 }

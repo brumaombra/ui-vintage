@@ -252,6 +252,9 @@
 			"fullText": "完整条款",
 			"expandAll": "全部展开",
 			"collapseAll": "全部收起"
+		},
+		"youtubeVideo": {
+			"play": "播放视频：{title}"
 		}
 	}
 }

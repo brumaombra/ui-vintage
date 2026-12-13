@@ -103,6 +103,7 @@ export const demoNavigation: DemoNavigationGroup[] = [{
 			{ id: 'line-chart', title: 'Line chart', keywords: 'chart graph svg history trend time series' },
 			{ id: 'cards', title: 'Cards', keywords: 'interactive surface info card' },
 			{ id: 'avatar', title: 'Avatar', keywords: 'user profile group status' },
+			{ id: 'youtube-video', title: 'YouTube video', keywords: 'video embed player youtube media' },
 			{ id: 'badges-chips', title: 'Badges & chips', keywords: 'tag label status' },
 			{ id: 'progress-skeleton', title: 'Progress & skeleton', keywords: 'loading bar placeholder' },
 			{ id: 'data-list', title: 'Data list', keywords: 'key value description' },

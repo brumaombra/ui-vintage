@@ -43,6 +43,7 @@ import { StatStrip } from '@brumaombra/ui-vintage/stat-strip';
 import { Skeleton } from '@brumaombra/ui-vintage/skeleton';
 import { Switch } from '@brumaombra/ui-vintage/switch';
 import { ToggleGroup, ToggleGroupItem } from '@brumaombra/ui-vintage/toggle-group';
+import { YouTubeVideo } from '@brumaombra/ui-vintage/youtube-video';
 import DemoPageHeader from '~/components/demo/DemoPageHeader.vue';
 import DemoSection from '~/components/demo/DemoSection.vue';
 
@@ -252,6 +253,8 @@ const avatarCode = `<Avatar size="lg" status="online">
 </Avatar>
 
 <AvatarGroup :max="4">...</AvatarGroup>`;
+
+const youtubeVideoCode = `<YouTubeVideo video-id="8q8d8sys3Ls" title="Nest comparison: WaKooshi Venus vs Mercury" />`;
 </script>
 
 <template>
@@ -425,6 +428,11 @@ const avatarCode = `<Avatar size="lg" status="online">
 					<span class="text-xs text-muted-foreground">{{ team.length }} teammates are working on this project</span>
 				</div>
 			</div>
+		</DemoSection>
+
+		<!-- YouTube video -->
+		<DemoSection id="youtube-video" title="YouTube video" badge="New" description="A light YouTube embed: only a resized WebP thumbnail loads with the page, and the player (privacy-enhanced, no cookies until played) loads when the play button is pressed. Hovering it warms up the connection. Without JavaScript it links to the video on YouTube." :code="youtubeVideoCode">
+			<YouTubeVideo video-id="8q8d8sys3Ls" title="Nest comparison: WaKooshi Venus vs Mercury" class="mx-auto max-w-2xl" />
 		</DemoSection>
 
 		<!-- Badges and chips -->
