@@ -6,7 +6,7 @@
 			"home": "Accueil",
 			"empty": {
 				"title": "Rien ici pour le moment",
-				"description": "Il n'y a aucun contenu a afficher pour le moment."
+				"description": "Il n'y a aucun contenu à afficher pour le moment."
 			},
 			"loading": {
 				"title": "Chargement...",
@@ -28,19 +28,19 @@
 			"loading": "Chargement",
 			"loadMore": "Charger plus",
 			"save": "Enregistrer",
-			"update": "Mettre a jour",
+			"update": "Mettre à jour",
 			"goBack": "Retour"
 		},
 		"theme": {
 			"light": "Clair",
 			"dark": "Sombre",
 			"auto": "Auto",
-			"title": "Choisir le theme",
-			"ariaLabel": "Selecteur de theme"
+			"title": "Choisir le thème",
+			"ariaLabel": "Sélecteur de thème"
 		},
 		"language": {
 			"title": "Choisir la langue",
-			"ariaLabel": "Selecteur de langue"
+			"ariaLabel": "Sélecteur de langue"
 		},
 		"sidebar": {
 			"title": "Barre latérale",
@@ -81,46 +81,46 @@
 		"terminal": {
 			"title": "Terminal",
 			"copy": "Copier les commandes",
-			"copied": "Commandes copiees"
+			"copied": "Commandes copiées"
 		},
 		"code": {
 			"title": "Code",
 			"copy": "Copier le code",
-			"copied": "Code copie",
+			"copied": "Code copié",
 			"position": "Ligne {line}, col. {column}",
 			"plainText": "Texte brut"
 		},
 		"footer": {
 			"madeWith": "Fait avec",
 			"by": "par",
-			"allRightsReserved": "Tous droits reserves."
+			"allRightsReserved": "Tous droits réservés."
 		},
 		"blog": {
 			"readingProgress": "Progression de lecture",
 			"readMore": "Lire la suite",
-			"goToPost": "Aller a l'article",
+			"goToPost": "Aller à l'article",
 			"new": "Nouveau",
 			"inShort": "En bref",
-			"tableOfContents": "Table des matieres",
-			"tableOfContentsDescription": "Aller a une section de cet article",
+			"tableOfContents": "Table des matières",
+			"tableOfContentsDescription": "Aller à une section de cet article",
 			"tableOfContentsSections": "{count} section | {count} sections",
-			"openTableOfContents": "Ouvrir la table des matieres",
-			"closeTableOfContents": "Fermer la table des matieres",
+			"openTableOfContents": "Ouvrir la table des matières",
+			"closeTableOfContents": "Fermer la table des matières",
 			"loadMoreWithNumbers": "Charger plus ({current}/{total})",
 			"author": "Auteur",
-			"publishedDate": "Publie",
-			"lastUpdatedDate": "Mis a jour",
+			"publishedDate": "Publié",
+			"lastUpdatedDate": "Mis à jour",
 			"readingTime": "Temps de lecture",
 			"readingTimeValue": "{minutes} min",
 			"category": "Catégorie",
 			"breadcrumbBlog": "Blog",
 			"carouselNavigation": "Navigation du carrousel",
-			"goToSlide": "Aller a la diapositive {index}",
-			"previousSlide": "Diapositive precedente",
+			"goToSlide": "Aller à la diapositive {index}",
+			"previousSlide": "Diapositive précédente",
 			"nextSlide": "Diapositive suivante",
 			"faq": {
-				"title": "Questions frequentes",
-				"description": "Trouvez des reponses rapides aux questions les plus courantes sur ce sujet."
+				"title": "Questions fréquentes",
+				"description": "Trouvez des réponses rapides aux questions les plus courantes sur ce sujet."
 			},
 			"share": {
 				"facebook": "Partager sur Facebook",
@@ -166,7 +166,7 @@
 		"messageDialog": {
 			"confirm": "Confirmer",
 			"error": "Erreur",
-			"success": "Succes",
+			"success": "Succès",
 			"info": "Information",
 			"warning": "Avertissement"
 		},
@@ -247,14 +247,14 @@
 			"minutes": "Minutes"
 		},
 		"legalDocument": {
-			"updated": "Dernière mise à jour : {date}",
+			"updated": "Dernière mise à jour : {date}",
 			"summary": "En bref",
 			"fullText": "Le texte complet",
 			"expandAll": "Tout déplier",
 			"collapseAll": "Tout replier"
 		},
 		"youtubeVideo": {
-			"play": "Lire la vidéo : {title}"
+			"play": "Lire la vidéo : {title}"
 		}
 	}
 }
