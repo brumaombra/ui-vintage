@@ -1,7 +1,7 @@
 {
 	"uiVintage": {
 		"common": {
-			"breadcrumb": "Brotkrumennavigation",
+			"breadcrumb": "Brotkrümelnavigation",
 			"more": "Mehr",
 			"home": "Startseite",
 			"empty": {
@@ -10,36 +10,36 @@
 			},
 			"loading": {
 				"title": "Wird geladen...",
-				"description": "Bitte warte einen Moment, wahrend wir die Inhalte laden."
+				"description": "Bitte warte einen Moment, während wir die Inhalte laden."
 			},
 			"logo": "{name}-Logo"
 		},
 		"buttons": {
 			"remove": "Entfernen",
 			"all": "Alle",
-			"close": "Schliessen",
+			"close": "Schließen",
 			"cancel": "Abbrechen",
-			"delete": "Loschen",
-			"confirm": "Bestatigen",
+			"delete": "Löschen",
+			"confirm": "Bestätigen",
 			"filter": "Filtern",
 			"search": "Suchen",
 			"apply": "Anwenden",
 			"clear": "Leeren",
-			"loading": "Ladt",
+			"loading": "Lädt",
 			"loadMore": "Mehr laden",
 			"save": "Speichern",
 			"update": "Aktualisieren",
-			"goBack": "Zuruck"
+			"goBack": "Zurück"
 		},
 		"theme": {
 			"light": "Hell",
 			"dark": "Dunkel",
 			"auto": "Auto",
-			"title": "Thema wahlen",
-			"ariaLabel": "Themenauswahl"
+			"title": "Design wählen",
+			"ariaLabel": "Designauswahl"
 		},
 		"language": {
-			"title": "Sprache wahlen",
+			"title": "Sprache wählen",
 			"ariaLabel": "Sprachauswahl"
 		},
 		"sidebar": {
@@ -104,11 +104,11 @@
 			"tableOfContents": "Inhaltsverzeichnis",
 			"tableOfContentsDescription": "Zu einem Abschnitt dieses Artikels springen",
 			"tableOfContentsSections": "{count} Abschnitt | {count} Abschnitte",
-			"openTableOfContents": "Inhaltsverzeichnis offnen",
-			"closeTableOfContents": "Inhaltsverzeichnis schliessen",
+			"openTableOfContents": "Inhaltsverzeichnis öffnen",
+			"closeTableOfContents": "Inhaltsverzeichnis schließen",
 			"loadMoreWithNumbers": "Mehr laden ({current}/{total})",
 			"author": "Autor",
-			"publishedDate": "Veroffentlicht",
+			"publishedDate": "Veröffentlicht",
 			"lastUpdatedDate": "Aktualisiert",
 			"readingTime": "Lesezeit",
 			"readingTimeValue": "{minutes} Min.",
@@ -117,10 +117,10 @@
 			"carouselNavigation": "Karussellnavigation",
 			"goToSlide": "Zur Folie {index} wechseln",
 			"previousSlide": "Vorherige Folie",
-			"nextSlide": "Nachste Folie",
+			"nextSlide": "Nächste Folie",
 			"faq": {
-				"title": "Haufig gestellte Fragen",
-				"description": "Finden Sie schnelle Antworten auf die haufigsten Fragen zu diesem Thema."
+				"title": "Häufig gestellte Fragen",
+				"description": "Finde schnelle Antworten auf die häufigsten Fragen zu diesem Thema."
 			},
 			"share": {
 				"facebook": "Auf Facebook teilen",
@@ -164,7 +164,7 @@
 			}
 		},
 		"messageDialog": {
-			"confirm": "Bestatigen",
+			"confirm": "Bestätigen",
 			"error": "Fehler",
 			"success": "Erfolg",
 			"info": "Information",
