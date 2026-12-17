@@ -974,10 +974,17 @@ type MultiSelectValue = string | number
 
 ### `@brumaombra/ui-vintage/native-select`
 
-Native `<select>` with the library styling, for simple or mobile-first forms.
+Native `<select>` with the field style of `Input` (height, padding, background, focus ring, `aria-invalid` shake), for simple or mobile-first forms. `size="sm"` makes it shorter, like the small `Input`.
 
 ```ts
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '@brumaombra/ui-vintage/native-select';
+```
+
+```vue
+<NativeSelect id="team-size" v-model="teamSize" class="w-full">
+    <NativeSelectOption value="" disabled>Pick a range</NativeSelectOption>
+    <NativeSelectOption value="small">Up to 50 people</NativeSelectOption>
+</NativeSelect>
 ```
 
 #### `NativeSelect`
@@ -985,6 +992,7 @@ import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '@brumaom
 | Prop | Type | Default |
 | --- | --- | --- |
 | `modelValue` | `AcceptableValue \| AcceptableValue[]` |  |
+| `size` | `'default' \| 'sm'` |  |
 | `class` | `HTMLAttributes['class']` |  |
 
 - **Emits:** `update:modelValue` (AcceptableValue).

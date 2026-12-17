@@ -143,7 +143,12 @@ export const entries = {
 	},
 	'native-select': {
 		category: 'forms',
-		description: 'Native `<select>` with the library styling, for simple or mobile-first forms.'
+		description: 'Native `<select>` with the field style of `Input` (height, padding, background, focus ring, `aria-invalid` shake), for simple or mobile-first forms. `size="sm"` makes it shorter, like the small `Input`.',
+		example: `
+<NativeSelect id="team-size" v-model="teamSize" class="w-full">
+    <NativeSelectOption value="" disabled>Pick a range</NativeSelectOption>
+    <NativeSelectOption value="small">Up to 50 people</NativeSelectOption>
+</NativeSelect>`
 	},
 	'combobox': {
 		category: 'forms',
