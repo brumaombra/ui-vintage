@@ -17,6 +17,7 @@ import { Avatar, AvatarFallback } from '@brumaombra/ui-vintage/avatar';
 import { Checkbox, CheckboxCard, CheckboxGroup } from '@brumaombra/ui-vintage/checkbox';
 import { ComboboxSelect } from '@brumaombra/ui-vintage/combobox';
 import { MultiSelect } from '@brumaombra/ui-vintage/multi-select';
+import { NativeSelect, NativeSelectOption } from '@brumaombra/ui-vintage/native-select';
 import { DatePicker } from '@brumaombra/ui-vintage/date-picker';
 import { DateTimePicker } from '@brumaombra/ui-vintage/date-time-picker';
 import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@brumaombra/ui-vintage/field';
@@ -56,6 +57,7 @@ const regionOptions = [
 	{ value: 'ap-south', label: 'Asia Pacific (Mumbai)', description: 'ap-south-1 · 148ms', icon: Globe02Icon }
 ];
 const selectedRegion = computed(() => regionOptions.find(option => option.value === region.value));
+const teamSize = ref('');
 
 // Combobox
 const framework = ref<string | null>('nuxt');
@@ -259,6 +261,30 @@ const dropzoneCode = `<FileDropzone v-model="files" accept="image/*,.pdf" :max-s
 							<SelectItem value="monthly">Monthly</SelectItem>
 						</SelectContent>
 					</Select>
+				</Field>
+			</div>
+		</DemoSection>
+
+		<!-- Native select -->
+		<DemoSection id="native-select" title="Native select" badge="Updated" description="The browser's own select, for simple or mobile-first forms: the same field chrome, height and focus ring as the inputs next to it.">
+			<div class="grid gap-6 md:grid-cols-2">
+				<Field>
+					<FieldLabel for="demo-team-size">Team size</FieldLabel>
+					<NativeSelect id="demo-team-size" v-model="teamSize" class="w-full">
+						<NativeSelectOption value="" disabled>Pick a range</NativeSelectOption>
+						<NativeSelectOption value="small">Up to 50 people</NativeSelectOption>
+						<NativeSelectOption value="medium">50 to 250 people</NativeSelectOption>
+						<NativeSelectOption value="large">More than 250 people</NativeSelectOption>
+					</NativeSelect>
+				</Field>
+
+				<Field>
+					<FieldLabel for="demo-native-small">Small</FieldLabel>
+					<NativeSelect id="demo-native-small" model-value="weekly" size="sm" class="w-full">
+						<NativeSelectOption value="daily">Daily</NativeSelectOption>
+						<NativeSelectOption value="weekly">Weekly</NativeSelectOption>
+						<NativeSelectOption value="monthly">Monthly</NativeSelectOption>
+					</NativeSelect>
 				</Field>
 			</div>
 		</DemoSection>
