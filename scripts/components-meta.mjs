@@ -674,6 +674,12 @@ setBusy(true, { label: 'Creating...', variant: 'fullscreen', mark: AppLogoMark }
     How it <TitleHighlight draw-delay="300ms">works</TitleHighlight>
 </h2>`
 	},
+	'reveal-title': {
+		category: 'content',
+		description: 'Page title whose words appear one after the other (the library fade-up), the last `highlightCount` words as a `TitleHighlight` whose underline draws itself once they are in. It carries the hero title type (`text-4xl md:text-6xl`, bold), so pass only layout classes. Reduced motion shows it at once.',
+		example: `
+<RevealTitle title="Free calculators for your money" :highlight-count="2" class="mt-6" />`
+	},
 	'section-title': {
 		category: 'layout',
 		description: 'Slim section heading over a thin rule, with an optional icon inline before the title in the brand color, a description, and a trailing action (the blog sections use it too). On phones the space below it matches the DashboardShell page padding.',
@@ -688,13 +694,22 @@ setBusy(true, { label: 'Creating...', variant: 'fullscreen', mark: AppLogoMark }
 		category: 'layout',
 		description: 'Branded 404/500 page for `error.vue`, with `toolbar` and `brand` slots and an `action` event.'
 	},
+	'grid-spotlight': {
+		category: 'layout',
+		description: 'Decorative layer for a card: a grid tinted with the brand color and a soft glow. Without `corner` the glow follows the mouse over the parent; with `corner` it stays there. Place it as the first child of a `relative overflow-hidden` element; it never blocks clicks. Add `opacity-0 group-hover:opacity-100` to show it only on hover.',
+		example: `
+<Card class="group relative overflow-hidden">
+    <GridSpotlight class="opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+    ...
+</Card>`
+	},
 	'background-grid': {
 		category: 'layout',
 		description: 'Decorative grid background for app shells.'
 	},
 	'landing': {
 		category: 'layout',
-		description: 'All landing layout parts in one entry point (shell, navbar, content, footer).'
+		description: 'All landing layout parts in one entry point (shell, navbar, content, section header, footer).'
 	},
 	'landing-shell': {
 		category: 'layout',
@@ -703,6 +718,12 @@ setBusy(true, { label: 'Creating...', variant: 'fullscreen', mark: AppLogoMark }
 	'landing-navbar': {
 		category: 'layout',
 		description: 'Landing navbar with app name or logo, an optional reading progress bar, and a `right` slot. Pass `links` to show them in the bar from the md breakpoint and in a side menu, opened by a button before the logo, on phones.'
+	},
+	'landing-section-header': {
+		category: 'layout',
+		description: 'Centered title and subtitle over a landing section, with the last word of the title (the last two when the last one is three letters or less) as a `TitleHighlight`. `drawDelay` makes its underline draw itself in. For a scroll reveal, put the app\'s own attribute on it (for example `data-aos`).',
+		example: `
+<LandingSectionHeader title="How it works" subtitle="Three steps, no sign-up" draw-delay="300ms" />`
 	},
 	'landing-content': {
 		category: 'layout',
