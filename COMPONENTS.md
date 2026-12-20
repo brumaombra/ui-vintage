@@ -21,8 +21,8 @@ This file lists every public entry point of the package with its components, pro
 - **Navigation:** [accordion](#brumaombraui-vintageaccordion), [bottom-nav](#brumaombraui-vintagebottom-nav), [breadcrumb](#brumaombraui-vintagebreadcrumb), [collapsible](#brumaombraui-vintagecollapsible), [pagination](#brumaombraui-vintagepagination), [pull-to-refresh](#brumaombraui-vintagepull-to-refresh), [sidebar](#brumaombraui-vintagesidebar), [stepper](#brumaombraui-vintagestepper), [tabs](#brumaombraui-vintagetabs)
 - **Overlays:** [alert-dialog](#brumaombraui-vintagealert-dialog), [command](#brumaombraui-vintagecommand), [dialog](#brumaombraui-vintagedialog), [hover-card](#brumaombraui-vintagehover-card), [option-picker-dialog](#brumaombraui-vintageoption-picker-dialog), [popover](#brumaombraui-vintagepopover), [responsive-dialog](#brumaombraui-vintageresponsive-dialog), [sheet](#brumaombraui-vintagesheet), [tooltip](#brumaombraui-vintagetooltip)
 - **Feedback:** [alert](#brumaombraui-vintagealert), [busy](#brumaombraui-vintagebusy), [busy-indicator](#brumaombraui-vintagebusy-indicator), [confirm-dialog](#brumaombraui-vintageconfirm-dialog), [cookie-consent](#brumaombraui-vintagecookie-consent), [empty-state-card](#brumaombraui-vintageempty-state-card), [haptics](#brumaombraui-vintagehaptics), [loading-state-card](#brumaombraui-vintageloading-state-card), [message-dialog](#brumaombraui-vintagemessage-dialog), [message-toast](#brumaombraui-vintagemessage-toast), [spinner](#brumaombraui-vintagespinner)
-- **Layouts and app shell:** [background-grid](#brumaombraui-vintagebackground-grid), [dashboard-shell](#brumaombraui-vintagedashboard-shell), [error-page](#brumaombraui-vintageerror-page), [landing](#brumaombraui-vintagelanding), [landing-content](#brumaombraui-vintagelanding-content), [landing-footer](#brumaombraui-vintagelanding-footer), [landing-navbar](#brumaombraui-vintagelanding-navbar), [landing-shell](#brumaombraui-vintagelanding-shell), [language-flag](#brumaombraui-vintagelanguage-flag), [language-selector](#brumaombraui-vintagelanguage-selector), [legal-document](#brumaombraui-vintagelegal-document), [page-header](#brumaombraui-vintagepage-header), [section-title](#brumaombraui-vintagesection-title), [theme-selector](#brumaombraui-vintagetheme-selector)
-- **Content and blog:** [blog](#brumaombraui-vintageblog), [content](#brumaombraui-vintagecontent), [title-highlight](#brumaombraui-vintagetitle-highlight), [youtube-video](#brumaombraui-vintageyoutube-video)
+- **Layouts and app shell:** [background-grid](#brumaombraui-vintagebackground-grid), [dashboard-shell](#brumaombraui-vintagedashboard-shell), [error-page](#brumaombraui-vintageerror-page), [grid-spotlight](#brumaombraui-vintagegrid-spotlight), [landing](#brumaombraui-vintagelanding), [landing-content](#brumaombraui-vintagelanding-content), [landing-footer](#brumaombraui-vintagelanding-footer), [landing-navbar](#brumaombraui-vintagelanding-navbar), [landing-section-header](#brumaombraui-vintagelanding-section-header), [landing-shell](#brumaombraui-vintagelanding-shell), [language-flag](#brumaombraui-vintagelanguage-flag), [language-selector](#brumaombraui-vintagelanguage-selector), [legal-document](#brumaombraui-vintagelegal-document), [page-header](#brumaombraui-vintagepage-header), [section-title](#brumaombraui-vintagesection-title), [theme-selector](#brumaombraui-vintagetheme-selector)
+- **Content and blog:** [blog](#brumaombraui-vintageblog), [content](#brumaombraui-vintagecontent), [reveal-title](#brumaombraui-vintagereveal-title), [title-highlight](#brumaombraui-vintagetitle-highlight), [youtube-video](#brumaombraui-vintageyoutube-video)
 - **Utilities and types:** [common-types](#brumaombraui-vintagecommon-types), [utils](#brumaombraui-vintageutils)
 
 ## Actions
@@ -3729,12 +3729,35 @@ import { ErrorPage } from '@brumaombra/ui-vintage/error-page';
 
 ---
 
-### `@brumaombra/ui-vintage/landing`
+### `@brumaombra/ui-vintage/grid-spotlight`
 
-All landing layout parts in one entry point (shell, navbar, content, footer).
+Decorative layer for a card: a grid tinted with the brand color and a soft glow. Without `corner` the glow follows the mouse over the parent; with `corner` it stays there. Place it as the first child of a `relative overflow-hidden` element; it never blocks clicks. Add `opacity-0 group-hover:opacity-100` to show it only on hover.
 
 ```ts
-import { LandingContent, LandingShell, LandingNavbar, LandingFooter } from '@brumaombra/ui-vintage/landing';
+import { GridSpotlight } from '@brumaombra/ui-vintage/grid-spotlight';
+```
+
+```vue
+<Card class="group relative overflow-hidden">
+    <GridSpotlight class="opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+    ...
+</Card>
+```
+
+#### `GridSpotlight`
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `corner` | `'top-left' \| 'top-right' \| ''` | `''` |
+
+---
+
+### `@brumaombra/ui-vintage/landing`
+
+All landing layout parts in one entry point (shell, navbar, content, section header, footer).
+
+```ts
+import { LandingContent, LandingShell, LandingNavbar, LandingSectionHeader, LandingFooter } from '@brumaombra/ui-vintage/landing';
 import type { LandingNavbarLink, LandingFooterLink, LandingFooterSection, LandingFooterSocialLink } from '@brumaombra/ui-vintage/landing';
 ```
 
@@ -3772,6 +3795,15 @@ import type { LandingNavbarLink, LandingFooterLink, LandingFooterSection, Landin
 | `links` | `LandingNavbarLink[]` | `[]` |
 
 - **Slots:** `left`, `right`.
+
+#### `LandingSectionHeader`
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` *(required)* | `string` |  |
+| `subtitle` *(required)* | `string` |  |
+| `headingLevel` | `HeadingLevel` | `2` |
+| `drawDelay` | `string` | `''` |
 
 #### `LandingFooter`
 
@@ -3944,6 +3976,29 @@ interface LandingNavbarLink {
     menuOnly?: boolean;
 }
 ```
+
+---
+
+### `@brumaombra/ui-vintage/landing-section-header`
+
+Centered title and subtitle over a landing section, with the last word of the title (the last two when the last one is three letters or less) as a `TitleHighlight`. `drawDelay` makes its underline draw itself in. For a scroll reveal, put the app's own attribute on it (for example `data-aos`).
+
+```ts
+import { LandingSectionHeader } from '@brumaombra/ui-vintage/landing-section-header';
+```
+
+```vue
+<LandingSectionHeader title="How it works" subtitle="Three steps, no sign-up" draw-delay="300ms" />
+```
+
+#### `LandingSectionHeader`
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` *(required)* | `string` |  |
+| `subtitle` *(required)* | `string` |  |
+| `headingLevel` | `HeadingLevel` | `2` |
+| `drawDelay` | `string` | `''` |
 
 ---
 
@@ -4562,6 +4617,29 @@ import type { BlogListVariant } from '@brumaombra/ui-vintage/content';
 ```ts
 type BlogListVariant = 'circle' | 'checkmark' | 'numbered' | 'cross'
 ```
+
+---
+
+### `@brumaombra/ui-vintage/reveal-title`
+
+Page title whose words appear one after the other (the library fade-up), the last `highlightCount` words as a `TitleHighlight` whose underline draws itself once they are in. It carries the hero title type (`text-4xl md:text-6xl`, bold), so pass only layout classes. Reduced motion shows it at once.
+
+```ts
+import { RevealTitle } from '@brumaombra/ui-vintage/reveal-title';
+```
+
+```vue
+<RevealTitle title="Free calculators for your money" :highlight-count="2" class="mt-6" />
+```
+
+#### `RevealTitle`
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` *(required)* | `string` |  |
+| `highlightCount` | `number` | `1` |
+| `headingLevel` | `HeadingLevel` | `1` |
+| `class` | `HTMLAttributes['class']` |  |
 
 ---
 
