@@ -213,10 +213,10 @@ const logoAlt = computed(() => props.appName ? t('uiVintage.common.logo', { name
 				</div>
 			</main>
 
-			<!-- Full-width footer -->
-			<footer v-if="$slots.footer" class="relative z-10 mt-auto">
+			<!-- Full-width footer (a plain container: the footer in the slot, such as LandingFooter, is the footer element of the page) -->
+			<div v-if="$slots.footer" class="relative z-10 mt-auto">
 				<slot name="footer" />
-			</footer>
+			</div>
 
 			<!-- Bottom navigation (phones only, the shell keeps its height free at the bottom) -->
 			<BottomNav v-if="hasBottomNav" :items="props.bottomNavItems" />

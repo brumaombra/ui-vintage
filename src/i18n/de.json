@@ -165,6 +165,7 @@
 			"example": "Beispiel",
 			"relatedTerms": "Verwandte Begriffe",
 			"posts": "Ratgeber zu diesem Begriff",
+			"showAllPosts": "Alle {count} Ratgeber anzeigen",
 			"sources": "Quellen"
 		},
 		"errorPage": {

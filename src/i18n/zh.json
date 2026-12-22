@@ -165,6 +165,7 @@
 			"example": "示例",
 			"relatedTerms": "相关术语",
 			"posts": "使用该术语的指南",
+			"showAllPosts": "显示全部 {count} 篇指南",
 			"sources": "资料来源"
 		},
 		"errorPage": {

@@ -8,11 +8,11 @@ import News01Icon from '@hugeicons/core-free-icons/News01Icon';
 import { HugeiconsIcon } from '@hugeicons/vue';
 import type { HugeiconsIconDefinition } from '../../lib/common-types';
 import BlogContentRenderer from '../blog/BlogContentRenderer.vue';
-import PostCard from '../blog/PostCard.vue';
 import { SectionTitle } from '../section-title';
 import { Card } from '../ui/card';
 import GlossaryBreadcrumbs from './GlossaryBreadcrumbs.vue';
 import GlossaryFactSection from './GlossaryFactSection.vue';
+import GlossaryPostsList from './GlossaryPostsList.vue';
 
 // Props (entry is the Nuxt Content entry of the glossary collection: term, definition, example, sources and body)
 const props = withDefaults(defineProps<{
@@ -58,8 +58,8 @@ const hasFacts = computed(() => Boolean(props.relatedTerms.length || sources.val
 		<!-- Breadcrumbs -->
 		<GlossaryBreadcrumbs :term="props.entry.term" />
 
-		<!-- The term on the left, a sticky card with the facts on the right -->
-		<div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-10">
+		<!-- The term and its posts on the left, a sticky card with the facts on the right (on phones the facts come before the posts, which can be many) -->
+		<div class="grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-y-0">
 			<article class="min-w-0">
 				<!-- Header -->
 				<p class="text-xs font-bold uppercase tracking-[0.2em] text-foreground dark:text-primary">{{ t('uiVintage.glossary.title') }}</p>
@@ -97,25 +97,10 @@ const hasFacts = computed(() => Boolean(props.relatedTerms.length || sources.val
 					</h2>
 					<p class="mt-3 text-sm leading-relaxed text-foreground md:text-[15px]">{{ props.entry.example }}</p>
 				</Card>
-
-				<!-- Posts that use the term -->
-				<section v-if="props.posts.length" class="mt-12">
-					<SectionTitle :title="t('uiVintage.glossary.posts')" :icon="News01Icon" />
-					<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-						<NuxtLinkLocale v-for="post in props.posts" :key="post.path" :to="post.path" class="block h-full rounded outline-none focus-visible:ring-[3px] focus-visible:ring-ring/45">
-							<PostCard :image="post.image"
-								:category="post.categoryText"
-								:title="post.title"
-								:description="post.description"
-								:heading-level="3"
-								class="h-full" />
-						</NuxtLinkLocale>
-					</div>
-				</section>
 			</article>
 
 			<!-- Facts of the term -->
-			<aside v-if="hasFacts" class="lg:sticky lg:top-24 lg:self-start">
+			<aside v-if="hasFacts" class="min-w-0 lg:sticky lg:top-24 lg:row-span-2 lg:self-start">
 				<Card padding="none" class="divide-y divide-dashed divide-border">
 					<!-- Sections of the app before the related terms -->
 					<slot name="facts-start" />
@@ -139,6 +124,12 @@ const hasFacts = computed(() => Boolean(props.relatedTerms.length || sources.val
 					</GlossaryFactSection>
 				</Card>
 			</aside>
+
+			<!-- Posts that use the term -->
+			<section v-if="props.posts.length" class="mt-4 min-w-0 lg:col-start-1 lg:row-start-2 lg:mt-12">
+				<SectionTitle :title="t('uiVintage.glossary.posts')" :icon="News01Icon" />
+				<GlossaryPostsList :posts="props.posts" />
+			</section>
 		</div>
 	</div>
 </template>
