@@ -767,6 +767,14 @@ setBusy(true, { label: 'Creating...', variant: 'fullscreen', mark: AppLogoMark }
 		category: 'content',
 		description: 'Prose components for Nuxt Content (MDC): code blocks highlighted with shiki, terminals, lists, tables, flows, and dividers.'
 	},
+	'glossary-term': {
+		category: 'content',
+		description: 'A word or two of a text that open a card with their definition, for the terms of a glossary: underlined, with a small book mark. With `to` the words are a real link to the page of the term (localized, so crawlers and readers without JavaScript reach it, and a click with a modifier key opens it in a new tab) and the card ends with a "Read more" button to it; without `to` they only open the card. The slot is the words as they appear in the text, `term` when it is empty.',
+		example: `
+<p>
+    Your savings grow with <GlossaryTerm term="Compound interest" definition="Interest earned on both your money and the interest it already earned." to="/glossary/compound-interest">compound interest</GlossaryTerm>.
+</p>`
+	},
 	'youtube-video': {
 		category: 'content',
 		description: 'A YouTube video that keeps the page fast: only its thumbnail loads with the page (resized to WebP by Nuxt Image, lazy unless `priority`), and the player loads from the privacy-enhanced youtube-nocookie.com domain when the play button is pressed, then plays at once. Hovering or focusing the button opens the connections to the player beforehand. Without JavaScript the button is a link to the video on YouTube. The module allows `img.youtube.com` in Nuxt Image for the thumbnails; pass `thumbnail` for an image of your own (a video with no HD thumbnail on YouTube). Set `priority` on a video at the top of the page.',
