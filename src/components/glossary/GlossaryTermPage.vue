@@ -66,9 +66,9 @@ const { height: factsHeight } = useElementSize(factsRef, undefined, { box: 'bord
 		<!-- The term and its posts on the left, a sticky card with the facts on the right (on phones the facts come before the posts, which can be many) -->
 		<div class="grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-y-0">
 			<article class="min-w-0">
-				<!-- Header -->
+				<!-- Header (on phones the title has the size of the ones of the posts, and a word that still doesn't fit wraps: "Entwicklungsboard" was cut at the edge of the screen) -->
 				<p class="text-xs font-bold uppercase tracking-[0.2em] text-foreground dark:text-primary">{{ t('uiVintage.glossary.title') }}</p>
-				<h1 class="mt-2 text-4xl font-bold leading-[1.1] text-foreground md:text-5xl">{{ props.entry.term }}</h1>
+				<h1 class="mt-2 text-3xl font-bold leading-[1.1] text-foreground wrap-break-word sm:text-4xl md:text-5xl">{{ props.entry.term }}</h1>
 
 				<!-- App content under the title (e.g. a video) -->
 				<div v-if="$slots.media" class="mt-6">
