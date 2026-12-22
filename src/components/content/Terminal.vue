@@ -5,6 +5,7 @@ import TerminalIcon from '@hugeicons/core-free-icons/TerminalIcon';
 import { HugeiconsIcon } from '@hugeicons/vue';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { scrollFocusClasses, useScrollTabIndex } from '../../lib/scroll-tab-index';
 import { Button } from '../ui/button';
 
 // Props
@@ -24,6 +25,10 @@ const { t } = useI18n();
 const copied = ref(false);
 const commandText = computed(() => props.commands.join('\n'));
 const resolvedTitle = computed(() => props.title || t('uiVintage.terminal.title'));
+
+// Let the keyboard scroll commands wider than the window
+const commandsRef = ref<HTMLElement | null>(null);
+const tabIndex = useScrollTabIndex(commandsRef);
 
 // Copy all command lines to the clipboard
 const copyCommands = async () => {
@@ -76,7 +81,7 @@ const copyCommands = async () => {
 			</div>
 
 			<!-- Terminal commands -->
-			<pre class="overflow-x-auto px-4 py-3 text-xs leading-6 sm:px-5 sm:py-4 sm:text-sm"><code><span v-for="(command, index) in props.commands" :key="`${command}-${index}`" class="flex min-w-max"><span class="mr-2 select-none text-foreground" aria-hidden="true">{{ props.prompt }}</span><span>{{ command }}</span><span v-if="index === props.commands.length - 1" class="terminal-cursor ml-1 inline-block w-[0.6em] bg-primary/70" aria-hidden="true" /></span></code></pre>
+			<pre ref="commandsRef" :tabindex="tabIndex" :class="['overflow-x-auto px-4 py-3 text-xs leading-6 sm:px-5 sm:py-4 sm:text-sm', scrollFocusClasses]"><code class="block min-w-max"><span v-for="(command, index) in props.commands" :key="`${command}-${index}`" class="flex min-w-max"><span class="mr-2 select-none text-foreground" aria-hidden="true">{{ props.prompt }}</span><span>{{ command }}</span><span v-if="index === props.commands.length - 1" class="terminal-cursor ml-1 inline-block w-[0.6em] bg-primary/70" aria-hidden="true" /></span></code></pre>
 		</div>
 	</div>
 </template>

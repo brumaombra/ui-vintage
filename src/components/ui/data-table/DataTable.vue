@@ -1,10 +1,10 @@
 <script setup lang="ts" generic="T extends Record<string, any>">
-import type { HTMLAttributes } from 'vue';
-import { computed } from 'vue';
+import { computed, ref, type HTMLAttributes } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ArrowUp01Icon from '@hugeicons/core-free-icons/ArrowUp01Icon';
 import PackageIcon from '@hugeicons/core-free-icons/PackageIcon';
 import { HugeiconsIcon } from '@hugeicons/vue';
+import { scrollFocusClasses, useScrollTabIndex } from '../../../lib/scroll-tab-index';
 import { cn } from '../../../lib/utils';
 import { Checkbox } from '../checkbox';
 import { Skeleton } from '../skeleton';
@@ -134,6 +134,10 @@ const handleRowClick = (row: T, event: MouseEvent) => {
 	emits('row-click', row, event);
 };
 
+// Let the keyboard scroll a table bigger than its box
+const containerRef = ref<HTMLElement | null>(null);
+const tabIndex = useScrollTabIndex(containerRef);
+
 // Let keyboard users activate a focused clickable row with Enter or Space
 const handleRowKeydown = (row: T, event: KeyboardEvent) => {
 	if (!props.rowClickable || event.target !== event.currentTarget) return;
@@ -144,7 +148,7 @@ const handleRowKeydown = (row: T, event: KeyboardEvent) => {
 </script>
 
 <template>
-	<div data-slot="data-table" :class="cn('relative w-full overflow-auto rounded border border-border bg-card shadow-elevated-sm', props.class)">
+	<div ref="containerRef" data-slot="data-table" :tabindex="tabIndex" :class="cn('relative w-full overflow-auto rounded border border-border bg-card shadow-elevated-sm', scrollFocusClasses, props.class)">
 		<table class="w-full caption-bottom border-collapse text-sm">
 			<!-- Header -->
 			<thead :class="cn('bg-surface/80 backdrop-blur', props.stickyHeader && 'sticky top-0 z-10')">
