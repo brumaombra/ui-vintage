@@ -18,8 +18,16 @@ import { SectionTitle } from '@brumaombra/ui-vintage/section-title';
 import { Skeleton } from '@brumaombra/ui-vintage/skeleton';
 import { TableRow } from '@brumaombra/ui-vintage/table';
 
-// The text of an alert used to leave an empty column under the icon on phones
+// Alerts are read on phones too, where their text is smaller
 describe('Alert', () => {
+	// The title used to shrink with the text, and looked smaller than the paragraphs of an article inside the alert
+	it('keeps the title at 14px on every screen', async () => {
+		const wrapper = await mountSuspended(Alert, { slots: { default: () => [h(AlertTitle, () => 'Title'), h(AlertDescription, () => 'Text')] } });
+		expect(wrapper.classes()).toContain('text-xs');
+		expect(wrapper.find('[data-slot="alert-title"]').classes()).toContain('text-sm');
+	});
+
+	// The text used to leave an empty column under the icon
 	it('runs the text at full width on phones, under the title', async () => {
 		const wrapper = await mountSuspended(Alert, { slots: { default: () => [h(AlertTitle, () => 'Title'), h(AlertDescription, () => 'Text')] } });
 

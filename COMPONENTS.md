@@ -3255,7 +3255,7 @@ Toasts, promise-based dialogs, the busy overlay, alerts, and empty or loading st
 
 ### `@brumaombra/ui-vintage/alert`
 
-Inline callout in five tones. Put an icon first, then `AlertTitle` and `AlertDescription`: next to the icon, and on phones the description runs under both, at full width (without a title it stays next to the icon).
+Inline callout in five tones. Put an icon first, then `AlertTitle` and `AlertDescription`: next to the icon, and on phones the description runs under both, at full width and in a smaller text than the title (without a title it stays next to the icon).
 
 ```ts
 import { Alert, AlertDescription, AlertTitle, alertClasses } from '@brumaombra/ui-vintage/alert';
