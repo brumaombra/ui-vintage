@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import ArrowRight01Icon from '@hugeicons/core-free-icons/ArrowRight01Icon';
 import BookOpen01Icon from '@hugeicons/core-free-icons/BookOpen01Icon';
 import Idea01Icon from '@hugeicons/core-free-icons/Idea01Icon';
 import LinkSquare02Icon from '@hugeicons/core-free-icons/LinkSquare02Icon';
@@ -122,16 +121,7 @@ const hasFacts = computed(() => Boolean(props.relatedTerms.length || sources.val
 					<slot name="facts-start" />
 
 					<!-- Related terms -->
-					<GlossaryFactSection v-if="props.relatedTerms.length" :title="t('uiVintage.glossary.relatedTerms')">
-						<ul class="mt-2">
-							<li v-for="relatedTerm in props.relatedTerms" :key="relatedTerm.path">
-								<NuxtLinkLocale :to="relatedTerm.path" class="group flex items-center justify-between gap-2 py-1.5 text-sm font-semibold text-foreground hover:text-primary">
-									{{ relatedTerm.term }}
-									<HugeiconsIcon :icon="ArrowRight01Icon" class="size-4 text-primary transition-[translate] group-hover:translate-x-0.5" />
-								</NuxtLinkLocale>
-							</li>
-						</ul>
-					</GlossaryFactSection>
+					<GlossaryFactSection v-if="props.relatedTerms.length" :title="t('uiVintage.glossary.relatedTerms')" :links="props.relatedTerms.map(relatedTerm => ({ to: relatedTerm.path, label: relatedTerm.term }))" />
 
 					<!-- Sections of the app after the related terms -->
 					<slot name="facts" />

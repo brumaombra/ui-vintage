@@ -4622,7 +4622,7 @@ type BlogListVariant = 'circle' | 'checkmark' | 'numbered' | 'cross'
 
 ### `@brumaombra/ui-vintage/glossary`
 
-Complete glossary pages, the index and the page of a term. The app keeps one thin file per route that queries Nuxt Content, sets the SEO and passes the data and its own copy. `GlossaryIndexPage` lists the terms under their letters, with a search (by name, other names or definition, ignoring accents) and an A-Z navigation. `GlossaryTermPage` shows a term: its definition in one line, the explanation (the body of the entry), an example, the posts that use it, and a sticky card with the related terms and the sources. Its slots are for the content of the app: `media` under the title (a video), and `facts-start` and `facts` in the card, before and after the related terms, for `GlossaryFactSection`s. The pages live at `/glossary` and `/glossary/<slug>`. Link the terms inside a text with `GlossaryTerm` (`glossary-term`).
+Complete glossary pages, the index and the page of a term. The app keeps one thin file per route that queries Nuxt Content, sets the SEO and passes the data and its own copy. `GlossaryIndexPage` lists the terms under their letters, with a search (by name, other names or definition, ignoring accents) and an A-Z navigation. `GlossaryTermPage` shows a term: its definition in one line, the explanation (the body of the entry), an example, the posts that use it, and a sticky card with the related terms and the sources. Its slots are for the content of the app: `media` under the title (a video), and `facts-start` and `facts` in the card, before and after the related terms, for `GlossaryFactSection`s (a title, then a list of `links` or anything in the slot). The pages live at `/glossary` and `/glossary/<slug>`. Link the terms inside a text with `GlossaryTerm` (`glossary-term`).
 
 ```ts
 import { GlossaryIndexPage, GlossaryTermPage, GlossaryFactSection, buildGlossaryLetters, filterGlossaryTerms, groupTermsByLetter, normalizeSearchText, readTermLetter } from '@brumaombra/ui-vintage/glossary';
@@ -4634,7 +4634,7 @@ import type { GlossaryLetterGroup, GlossaryTermData } from '@brumaombra/ui-vinta
 
 <GlossaryTermPage :entry="entry" :related-terms="relatedTerms" :posts="posts" example-title="Worked example">
     <template #facts>
-        <GlossaryFactSection title="Try it with a calculator">...</GlossaryFactSection>
+        <GlossaryFactSection title="Projects that use it" :links="[{ to: '/projects/ticker', label: 'Ticker' }]" />
     </template>
 </GlossaryTermPage>
 ```
@@ -4667,6 +4667,7 @@ import type { GlossaryLetterGroup, GlossaryTermData } from '@brumaombra/ui-vinta
 | --- | --- | --- |
 | `title` *(required)* | `string` |  |
 | `icon` | `HugeiconsIconDefinition \| null` | `null` |
+| `links` | `Array<{ to: string; label: string }>` | `[]` |
 
 - **Slots:** `default`.
 

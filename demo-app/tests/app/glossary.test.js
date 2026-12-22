@@ -101,10 +101,11 @@ describe('GlossaryTermPage', () => {
 			slots: {
 				'media': () => h('p', { id: 'video' }, 'Video'),
 				'facts-start': () => h(GlossaryFactSection, { title: 'US and Europe' }, () => 'Names'),
-				'facts': () => h(GlossaryFactSection, { title: 'Calculators' }, () => 'Tools')
+				'facts': () => h(GlossaryFactSection, { title: 'Calculators', links: [{ to: '/tools/fees', label: 'Fees' }] })
 			}
 		});
 		expect(wrapper.find('article #video').exists()).toBe(true);
 		expect(wrapper.findAll('aside h2').map(heading => heading.text())).toEqual(['US and Europe', 'Related terms', 'Calculators', 'Sources']);
+		expect(wrapper.find('aside a[href="/tools/fees"]').text()).toBe('Fees');
 	});
 });
