@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import Cancel01Icon from '@hugeicons/core-free-icons/Cancel01Icon';
 import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';
 import { HugeiconsIcon } from '@hugeicons/vue';
+import { useHistoryEntryValue } from '../../lib/history-entry';
 import BlogViewAllLink from '../blog/BlogViewAllLink.vue';
 import { EmptyStateCard } from '../empty-state-card';
 import { RevealTitle } from '../reveal-title';
@@ -35,6 +36,9 @@ const { t, locale } = useI18n();
 const searchQuery = ref('');
 const searchField = ref<HTMLElement | null>(null);
 
+// Keep the search for the reader who comes back from a term
+const saveSearch = useHistoryEntryValue({ key: 'uvGlossarySearch', value: searchQuery });
+
 // Terms that match the search, grouped by letter
 const matchingTerms = computed(() => filterGlossaryTerms({ terms: props.terms, query: searchQuery.value }));
 const groups = computed(() => groupTermsByLetter({ terms: matchingTerms.value, locale: locale.value }));
@@ -62,7 +66,7 @@ const clearSearch = () => {
 			<p v-if="props.intro" class="mt-6 text-sm leading-relaxed text-muted-foreground md:text-lg">{{ props.intro }}</p>
 		</div>
 
-		<!-- Search and letters: a card with the search field and a tile per letter (the letters without terms are dimmed) -->
+		<!-- Search and letters: a card with the search field and a tile per letter (the letters without terms are dimmed, and left out for screen readers: there is nothing to reach) -->
 		<div class="mb-10">
 			<Card padding="all">
 				<div ref="searchField">
@@ -77,6 +81,7 @@ const clearSearch = () => {
 						v-for="letter in letters"
 						:key="letter"
 						:href="activeLetters.has(letter) ? `#letter-${letter}` : undefined"
+						:aria-hidden="activeLetters.has(letter) ? undefined : 'true'"
 						:class="['flex h-9 items-center justify-center rounded border text-sm font-bold transition-colors', activeLetters.has(letter) ? 'border-border bg-secondary text-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground' : 'border-transparent text-muted-foreground/40']">
 						{{ letter }}
 					</component>
@@ -97,7 +102,7 @@ const clearSearch = () => {
 		<EmptyStateCard v-if="!groups.length" :icon="Search01Icon" :heading-level="2" :title="searchQuery ? t('uiVintage.glossary.noResults', { query: searchQuery }) : t('uiVintage.common.empty.title')" />
 
 		<!-- The terms: a grid of cards under each letter -->
-		<div v-else class="space-y-12">
+		<div v-else class="space-y-12" @click.capture="saveSearch">
 			<section v-for="group in groups" :id="`letter-${group.letter}`" :key="group.letter" class="scroll-mt-24">
 				<h2 class="mb-4 flex items-center gap-3 text-lg font-bold text-foreground">
 					<span class="flex h-9 min-w-9 items-center justify-center rounded bg-primary px-1.5 text-primary-foreground">{{ group.letter }}</span>

@@ -16,8 +16,23 @@ export interface GlossaryLetterGroup<Term extends GlossaryTermData = GlossaryTer
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const DIGITS_GROUP = '0-9';
 
-// Simplify a text for the search: lower case, without accents ("Volatilità" -> "volatilita")
-export const normalizeSearchText = (text: unknown) => String(text || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+// Everything that isn't a letter, a digit or a space
+const PUNCTUATION_PATTERN = /[^\p{L}\p{N}\s]+/gu;
+
+// Simplify a text for the search: lower case, without accents, with straight apostrophes, as phones type the curly ones ("Volatilità" -> "volatilita")
+export const normalizeSearchText = (text: unknown) => String(text || '').normalize('NFD').replace(/\p{M}/gu, '').replace(/[‘’]/g, '\'').replace(/\s+/g, ' ').toLowerCase().trim();
+
+// Check whether a name has the words of a search: as written, or with only its letters and digits, however the reader spaces them ("tie breaker" finds "Tiebreaker", "sp 500" finds "S&P 500")
+const isInName = ({ name, searchText }: { name: string; searchText: string }) => {
+	const nameText = normalizeSearchText(name);
+	return nameText.includes(searchText) || nameText.replace(PUNCTUATION_PATTERN, '').replace(/ /g, '').includes(searchText.replace(/ /g, ''));
+};
+
+// Check whether a definition has the words of a search: as written, without its punctuation, or with a space in its place ("wifi" and "wi fi" find "Wi-Fi"; the spaces between its words count, or "ota" would find "to take")
+const isInDefinition = ({ definition, searchText }: { definition: string; searchText: string }) => {
+	const definitionText = normalizeSearchText(definition);
+	return [definitionText, definitionText.replace(PUNCTUATION_PATTERN, ''), definitionText.replace(PUNCTUATION_PATTERN, ' ')].some(text => text.includes(searchText));
+};
 
 // Read the letter a term is listed under (without its accent, "0-9" for a digit)
 export const readTermLetter = (term: string) => {
@@ -29,7 +44,7 @@ export const readTermLetter = (term: string) => {
 export const filterGlossaryTerms = <Term extends GlossaryTermData>({ terms, query }: { terms: Term[]; query: string }) => {
 	const searchText = normalizeSearchText(query);
 	if (!searchText) return terms;
-	return terms.filter(term => [term.term, ...(term.aliases || []), term.definition].some(text => normalizeSearchText(text).includes(searchText)));
+	return terms.filter(term => [term.term, ...(term.aliases || [])].some(name => isInName({ name, searchText })) || isInDefinition({ definition: term.definition, searchText }));
 };
 
 // Group the terms by their letter, in alphabetical order for the language (the digits come first)

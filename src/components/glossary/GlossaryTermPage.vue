@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { useElementSize } from '@vueuse/core';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BookOpen01Icon from '@hugeicons/core-free-icons/BookOpen01Icon';
 import Idea01Icon from '@hugeicons/core-free-icons/Idea01Icon';
@@ -51,6 +52,10 @@ const sources = computed(() => (props.entry.sources || []) as Array<{ title: str
 
 // Whether the facts card has something to show
 const hasFacts = computed(() => Boolean(props.relatedTerms.length || sources.value.length || slots['facts-start'] || slots.facts));
+
+// Height of the facts card: one taller than the screen scrolls up to its end before it sticks (its last sections stayed out of sight until the end of the page)
+const factsRef = ref<HTMLElement | null>(null);
+const { height: factsHeight } = useElementSize(factsRef, undefined, { box: 'border-box' });
 </script>
 
 <template>
@@ -100,7 +105,7 @@ const hasFacts = computed(() => Boolean(props.relatedTerms.length || sources.val
 			</article>
 
 			<!-- Facts of the term -->
-			<aside v-if="hasFacts" class="min-w-0 lg:sticky lg:top-24 lg:row-span-2 lg:self-start">
+			<aside v-if="hasFacts" ref="factsRef" :style="{ '--facts-height': `${factsHeight}px` }" class="min-w-0 lg:sticky lg:top-[min(6rem,calc(100vh-var(--facts-height)-1.5rem))] lg:row-span-2 lg:self-start">
 				<Card padding="none" class="divide-y divide-dashed divide-border">
 					<!-- Sections of the app before the related terms -->
 					<slot name="facts-start" />
