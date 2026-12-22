@@ -8,7 +8,7 @@ import {
 import { cn } from '../../../lib/utils';
 
 type CardColor = 'default' | ToneColor;
-type CardPadding = 'default' | 'none';
+type CardPadding = 'default' | 'all' | 'none';
 type CardElevation = 'none' | 'sm' | 'md' | 'lg' | 'xl';
 
 // Props
@@ -32,9 +32,10 @@ const elevationClasses: Record<CardElevation, string> = {
 	xl: 'shadow-elevated-xl'
 };
 
-// Inner spacing: the default fits CardHeader / CardContent / CardFooter, none is for cards that lay out their own sections edge to edge (clipped to the corners)
+// Inner spacing: the default fits CardHeader / CardContent / CardFooter, all is the same on every side for content placed straight in the card (which spaces itself), none is for cards that lay out their own sections edge to edge (clipped to the corners)
 const paddingClasses: Record<CardPadding, string> = {
 	default: 'gap-4 sm:gap-6 py-6',
+	all: 'gap-0 p-5 md:p-6',
 	none: 'gap-0 overflow-hidden'
 };
 

@@ -3,6 +3,7 @@ import { h } from 'vue';
 import { mountSuspended } from '@nuxt/test-utils/runtime';
 import SearchIcon from '@hugeicons/core-free-icons/Search01Icon';
 import { ActionBar } from '@brumaombra/ui-vintage/action-bar';
+import { Alert, AlertDescription, AlertTitle } from '@brumaombra/ui-vintage/alert';
 import { Avatar, AvatarFallback } from '@brumaombra/ui-vintage/avatar';
 import { Badge } from '@brumaombra/ui-vintage/badge';
 import { Button } from '@brumaombra/ui-vintage/button';
@@ -17,6 +18,18 @@ import { SectionTitle } from '@brumaombra/ui-vintage/section-title';
 import { Skeleton } from '@brumaombra/ui-vintage/skeleton';
 import { TableRow } from '@brumaombra/ui-vintage/table';
 
+// The text of an alert used to leave an empty column under the icon on phones
+describe('Alert', () => {
+	it('runs the text at full width on phones, under the title', async () => {
+		const wrapper = await mountSuspended(Alert, { slots: { default: () => [h(AlertTitle, () => 'Title'), h(AlertDescription, () => 'Text')] } });
+
+		// Expect the full width only on phones and after a title (alone, the text stays next to the icon)
+		const description = wrapper.find('[data-slot="alert-description"]');
+		expect(description.classes()).toContain('max-sm:[[data-slot=alert-title]~&]:col-span-full');
+		expect(description.classes()).toContain('col-start-2');
+	});
+});
+
 // Props and variants that let apps style components without overriding their classes
 describe('Card', () => {
 	// The default card pads its header and content sections
@@ -30,6 +43,14 @@ describe('Card', () => {
 		const wrapper = await mountSuspended(Card, { props: { padding: 'none' }, slots: { default: () => 'Content' } });
 		expect(wrapper.classes()).not.toContain('py-6');
 		expect(wrapper.classes()).toContain('overflow-hidden');
+	});
+
+	// Content placed straight in the card gets the same padding on every side, and no gap between its parts
+	it('pads every side with padding all', async () => {
+		const wrapper = await mountSuspended(Card, { props: { padding: 'all' }, slots: { default: () => 'Content' } });
+		expect(wrapper.classes()).toEqual(expect.arrayContaining(['p-5', 'md:p-6', 'gap-0']));
+		expect(wrapper.classes()).not.toContain('py-6');
+		expect(wrapper.classes()).not.toContain('overflow-hidden');
 	});
 
 	// The elevation replaces the default shadow

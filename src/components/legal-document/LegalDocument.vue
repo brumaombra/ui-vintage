@@ -70,7 +70,7 @@ const toggleAll = () => {
 		</header>
 
 		<!-- The short version -->
-		<Card v-if="props.summary.length" data-slot="legal-document-summary" padding="none" elevation="sm" class="border-primary/40 bg-primary/5 p-5 md:p-6">
+		<Card v-if="props.summary.length" data-slot="legal-document-summary" padding="all" elevation="sm" class="border-primary/40 bg-primary/5">
 			<!-- The label in the text color with an orange line, like the landing labels (orange text is only 2.2:1 on the light background) -->
 			<h2 class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-foreground"><span aria-hidden="true" class="h-px w-6 shrink-0 bg-primary" />{{ t('uiVintage.legalDocument.summary') }}</h2>
 			<ul class="mt-3 space-y-2.5">

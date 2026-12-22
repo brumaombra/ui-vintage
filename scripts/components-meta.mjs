@@ -265,7 +265,7 @@ export const entries = {
 
 	'card': {
 		category: 'data',
-		description: 'Surface container with header, title, description, content, footer, and action slots. `interactive` adds a gentle hover lift with a stronger shadow; `color` switches to a tone surface.',
+		description: 'Surface container with header, title, description, content, footer, and action slots. `interactive` adds a gentle hover lift with a stronger shadow; `color` switches to a tone surface. For content that spaces itself, placed straight in the card with no header or content slots, use `padding="all"` (20px on every side, 24px from `md`) instead of adding padding classes; `padding="none"` is for sections that run edge to edge.',
 		example: `
 <Card interactive>
     <CardHeader>
@@ -624,7 +624,7 @@ setBusy(true, { label: 'Creating...', variant: 'fullscreen', mark: AppLogoMark }
 	},
 	'alert': {
 		category: 'feedback',
-		description: 'Inline callout in five tones. Put an icon first, then `AlertTitle` and `AlertDescription`.',
+		description: 'Inline callout in five tones. Put an icon first, then `AlertTitle` and `AlertDescription`: next to the icon, and on phones the description runs under both, at full width (without a title it stays next to the icon).',
 		example: `
 <Alert color="yellow">
     <HugeiconsIcon :icon="Alert02Icon" />
