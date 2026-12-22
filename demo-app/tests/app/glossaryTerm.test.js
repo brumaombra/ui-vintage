@@ -32,8 +32,21 @@ describe('GlossaryTerm', () => {
 		const link = wrapper.find('a');
 		expect(link.attributes('href')).toBe('/glossary/compound-interest');
 		expect(link.attributes('type')).toBeUndefined();
-		expect(link.text()).toBe('compounding');
+		expect(link.text()).toContain('compounding');
 		expect(card()).toBeNull();
+	});
+
+	// The icon used to wrap alone onto the next line, away from its words
+	it('keeps the icon on the line of the words', async () => {
+		await mountTerm({ to: '/glossary/compound-interest' });
+
+		// Expect a word joiner between the words and the icon, in a part that never wraps and that screen readers skip
+		const iconWrapper = wrapper.find('a > span');
+		expect(wrapper.find('a').element.textContent).toBe('compounding\u2060');
+		expect(iconWrapper.text()).toBe('\u2060');
+		expect(iconWrapper.classes()).toContain('whitespace-nowrap');
+		expect(iconWrapper.attributes('aria-hidden')).toBe('true');
+		expect(iconWrapper.find('svg').exists()).toBe(true);
 	});
 
 	// A plain click used to be able to leave the page before the definition was read

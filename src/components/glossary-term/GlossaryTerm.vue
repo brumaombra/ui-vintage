@@ -34,18 +34,19 @@ const handleLinkClick = (event: MouseEvent) => {
 
 <template>
 	<Popover>
+		<!-- In both kinds of words, a word joiner (&#8288;) keeps the icon on the line of the last word (it used to wrap alone onto the next one) -->
 		<!-- Words with a page: a real link, so crawlers and readers without JavaScript reach it (it drops the button type the trigger adds) -->
 		<NuxtLinkLocale v-if="props.to" v-slot="{ href }" :to="props.to" custom>
 			<PopoverTrigger as-child>
 				<a :href="href" :type="undefined" :class="cn(wordsClasses, props.class)" @click.capture="handleLinkClick">
-					<slot>{{ props.term }}</slot><HugeiconsIcon :icon="BookOpen01Icon" aria-hidden="true" class="ml-0.5 inline size-3.5 -translate-y-1.5 align-baseline text-primary" />
+					<slot>{{ props.term }}</slot><span aria-hidden="true" class="whitespace-nowrap">&#8288;<HugeiconsIcon :icon="BookOpen01Icon" class="ml-0.5 inline size-3.5 -translate-y-1.5 align-baseline text-primary" /></span>
 				</a>
 			</PopoverTrigger>
 		</NuxtLinkLocale>
 
 		<!-- Words without a page: a button that only opens the card -->
 		<PopoverTrigger v-else :class="cn(wordsClasses, props.class)">
-			<slot>{{ props.term }}</slot><HugeiconsIcon :icon="BookOpen01Icon" aria-hidden="true" class="ml-0.5 inline size-3.5 -translate-y-1.5 align-baseline text-primary" />
+			<slot>{{ props.term }}</slot><span aria-hidden="true" class="whitespace-nowrap">&#8288;<HugeiconsIcon :icon="BookOpen01Icon" class="ml-0.5 inline size-3.5 -translate-y-1.5 align-baseline text-primary" /></span>
 		</PopoverTrigger>
 
 		<!-- Card: the term next to its icon, the definition under them at full width, and the way to the page (smaller text and padding on phones, where it covers the text) -->
