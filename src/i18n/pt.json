@@ -165,6 +165,7 @@
 			"example": "Exemplo",
 			"relatedTerms": "Termos relacionados",
 			"posts": "Guias que usam este termo",
+			"showAllPosts": "Mostrar todos os {count} guias",
 			"sources": "Fontes"
 		},
 		"errorPage": {

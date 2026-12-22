@@ -81,10 +81,39 @@ describe('GlossaryTermPage', () => {
 		});
 		expect(wrapper.find('h1').text()).toBe('ETF');
 		expect(wrapper.find('[role="region"]').text()).toContain(entry.definition);
-		expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Worked example', 'Guides that use this term', 'Related terms', 'Sources']);
+		expect(wrapper.findAll('h2').map(heading => heading.text())).toEqual(['Worked example', 'Related terms', 'Sources', 'Guides that use this term']);
 		expect(wrapper.find('a[href="/glossary/index-fund"]').text()).toBe('Index fund');
 		expect(wrapper.find('a[href="/blog/etf-vs-index-fund"]').text()).toContain('ETF vs index fund');
 		expect(wrapper.find('a[href="https://www.investor.gov/etf"]').attributes('target')).toBe('_blank');
+	});
+
+	// A common term listed every post as a big card: 35 of them were 22 phone screens
+	it('shows the first posts, and all of them with the button', async () => {
+		// Mount a term used by eight posts
+		const posts = Array.from({ length: 8 }, (_, index) => ({ path: `/blog/post-${index + 1}`, title: `Post ${index + 1}` }));
+		const wrapper = await mountSuspended(GlossaryTermPage, { props: { entry, posts }, attachTo: document.body });
+		const links = wrapper.findAll('a[href^="/blog/post-"]');
+		const countVisiblePosts = () => links.filter(link => link.element.closest('li').style.display !== 'none').length;
+
+		// Expect every link on the page for the crawlers, but only the first six visible
+		expect(links).toHaveLength(8);
+		expect(countVisiblePosts()).toBe(6);
+
+		// Show all the posts
+		await wrapper.findAll('button').find(button => button.text() === 'Show all 8 guides').trigger('click');
+		await flushPromises();
+
+		// Expect every post, no button left, and the focus on the first new post
+		expect(countVisiblePosts()).toBe(8);
+		expect(wrapper.text()).not.toContain('Show all');
+		expect(document.activeElement.getAttribute('href')).toBe('/blog/post-7');
+	});
+
+	// A few posts need no button
+	it('shows no button when every post is already visible', async () => {
+		const posts = Array.from({ length: 6 }, (_, index) => ({ path: `/blog/post-${index + 1}`, title: `Post ${index + 1}` }));
+		const wrapper = await mountSuspended(GlossaryTermPage, { props: { entry, posts } });
+		expect(wrapper.text()).not.toContain('Show all');
 	});
 
 	// A term with only its definition shows no empty sections

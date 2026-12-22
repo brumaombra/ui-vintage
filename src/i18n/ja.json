@@ -165,6 +165,7 @@
 			"example": "例",
 			"relatedTerms": "関連用語",
 			"posts": "この用語が出てくるガイド",
+			"showAllPosts": "{count} 件のガイドをすべて表示",
 			"sources": "出典"
 		},
 		"errorPage": {
