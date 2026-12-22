@@ -42,10 +42,10 @@ const hasStructuredSlots = computed(() => {
 				</slot>
 			</main>
 
-			<!-- Footer -->
-			<footer :class="cn('relative z-10', props.footerClass)">
+			<!-- Footer (a plain container: the footer in the slot, such as LandingFooter, is the footer element of the page) -->
+			<div :class="cn('relative z-10', props.footerClass)">
 				<slot name="footer" />
-			</footer>
+			</div>
 		</template>
 
 		<!-- If no structured slots, render default slot directly -->

@@ -171,6 +171,11 @@ const hasDarkLogo = computed(() => darkLogo.value !== lightLogo.value);
 					</a>
 				</div>
 			</div>
+
+			<!-- App content under the bottom bar (e.g. a disclaimer) -->
+			<div v-if="$slots.bottom" class="mt-6">
+				<slot name="bottom" />
+			</div>
 		</div>
 	</footer>
 </template>

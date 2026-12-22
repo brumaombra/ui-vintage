@@ -3829,6 +3829,8 @@ import type { LandingNavbarLink, LandingFooterLink, LandingFooterSection, Landin
 | `sectionsClass` | `HTMLAttributes['class']` |  |
 | `bottomBarClass` | `HTMLAttributes['class']` |  |
 
+- **Slots:** `bottom`.
+
 #### Functions, constants, and types
 
 ```ts
@@ -3910,6 +3912,8 @@ import type { LandingFooterLink, LandingFooterSection, LandingFooterSocialLink }
 | `brandClass` | `HTMLAttributes['class']` |  |
 | `sectionsClass` | `HTMLAttributes['class']` |  |
 | `bottomBarClass` | `HTMLAttributes['class']` |  |
+
+- **Slots:** `bottom`.
 
 #### Functions, constants, and types
 
