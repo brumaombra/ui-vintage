@@ -153,6 +153,20 @@
 				"uses": "utilizzo | utilizzi"
 			}
 		},
+		"glossary": {
+			"title": "Glossario",
+			"search": "Cerca nel glossario",
+			"clearSearch": "Cancella la ricerca",
+			"results": "{count} termine | {count} termini",
+			"noResults": "Nessun termine corrisponde a \"{query}\".",
+			"letters": "Vai a una lettera",
+			"readDefinition": "Leggi la definizione completa",
+			"definition": "In una riga",
+			"example": "Esempio",
+			"relatedTerms": "Termini collegati",
+			"posts": "Guide che usano questo termine",
+			"sources": "Fonti"
+		},
 		"errorPage": {
 			"notFound": {
 				"title": "Pagina non trovata",

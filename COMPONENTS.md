@@ -22,7 +22,7 @@ This file lists every public entry point of the package with its components, pro
 - **Overlays:** [alert-dialog](#brumaombraui-vintagealert-dialog), [command](#brumaombraui-vintagecommand), [dialog](#brumaombraui-vintagedialog), [hover-card](#brumaombraui-vintagehover-card), [option-picker-dialog](#brumaombraui-vintageoption-picker-dialog), [popover](#brumaombraui-vintagepopover), [responsive-dialog](#brumaombraui-vintageresponsive-dialog), [sheet](#brumaombraui-vintagesheet), [tooltip](#brumaombraui-vintagetooltip)
 - **Feedback:** [alert](#brumaombraui-vintagealert), [busy](#brumaombraui-vintagebusy), [busy-indicator](#brumaombraui-vintagebusy-indicator), [confirm-dialog](#brumaombraui-vintageconfirm-dialog), [cookie-consent](#brumaombraui-vintagecookie-consent), [empty-state-card](#brumaombraui-vintageempty-state-card), [haptics](#brumaombraui-vintagehaptics), [loading-state-card](#brumaombraui-vintageloading-state-card), [message-dialog](#brumaombraui-vintagemessage-dialog), [message-toast](#brumaombraui-vintagemessage-toast), [spinner](#brumaombraui-vintagespinner)
 - **Layouts and app shell:** [background-grid](#brumaombraui-vintagebackground-grid), [dashboard-shell](#brumaombraui-vintagedashboard-shell), [error-page](#brumaombraui-vintageerror-page), [grid-spotlight](#brumaombraui-vintagegrid-spotlight), [landing](#brumaombraui-vintagelanding), [landing-content](#brumaombraui-vintagelanding-content), [landing-footer](#brumaombraui-vintagelanding-footer), [landing-navbar](#brumaombraui-vintagelanding-navbar), [landing-section-header](#brumaombraui-vintagelanding-section-header), [landing-shell](#brumaombraui-vintagelanding-shell), [language-flag](#brumaombraui-vintagelanguage-flag), [language-selector](#brumaombraui-vintagelanguage-selector), [legal-document](#brumaombraui-vintagelegal-document), [page-header](#brumaombraui-vintagepage-header), [section-title](#brumaombraui-vintagesection-title), [theme-selector](#brumaombraui-vintagetheme-selector)
-- **Content and blog:** [blog](#brumaombraui-vintageblog), [content](#brumaombraui-vintagecontent), [glossary-term](#brumaombraui-vintageglossary-term), [reveal-title](#brumaombraui-vintagereveal-title), [title-highlight](#brumaombraui-vintagetitle-highlight), [youtube-video](#brumaombraui-vintageyoutube-video)
+- **Content and blog:** [blog](#brumaombraui-vintageblog), [content](#brumaombraui-vintagecontent), [glossary](#brumaombraui-vintageglossary), [glossary-term](#brumaombraui-vintageglossary-term), [reveal-title](#brumaombraui-vintagereveal-title), [title-highlight](#brumaombraui-vintagetitle-highlight), [youtube-video](#brumaombraui-vintageyoutube-video)
 - **Utilities and types:** [common-types](#brumaombraui-vintagecommon-types), [utils](#brumaombraui-vintageutils)
 
 ## Actions
@@ -4616,6 +4616,79 @@ import type { BlogListVariant } from '@brumaombra/ui-vintage/content';
 
 ```ts
 type BlogListVariant = 'circle' | 'checkmark' | 'numbered' | 'cross'
+```
+
+---
+
+### `@brumaombra/ui-vintage/glossary`
+
+Complete glossary pages, the index and the page of a term. The app keeps one thin file per route that queries Nuxt Content, sets the SEO and passes the data and its own copy. `GlossaryIndexPage` lists the terms under their letters, with a search (by name, other names or definition, ignoring accents) and an A-Z navigation. `GlossaryTermPage` shows a term: its definition in one line, the explanation (the body of the entry), an example, the posts that use it, and a sticky card with the related terms and the sources. Its slots are for the content of the app: `media` under the title (a video), and `facts-start` and `facts` in the card, before and after the related terms, for `GlossaryFactSection`s (a title, then a list of `links` or anything in the slot). The pages live at `/glossary` and `/glossary/<slug>`. Link the terms inside a text with `GlossaryTerm` (`glossary-term`).
+
+```ts
+import { GlossaryIndexPage, GlossaryTermPage, GlossaryFactSection, buildGlossaryLetters, filterGlossaryTerms, groupTermsByLetter, normalizeSearchText, readTermLetter } from '@brumaombra/ui-vintage/glossary';
+import type { GlossaryLetterGroup, GlossaryTermData } from '@brumaombra/ui-vintage/glossary';
+```
+
+```vue
+<GlossaryIndexPage title="Money words, explained" intro="The terms of every guide, in plain words." :terms="terms" search-placeholder="Search a term, like ETF or inflation" />
+
+<GlossaryTermPage :entry="entry" :related-terms="relatedTerms" :posts="posts" example-title="Worked example">
+    <template #facts>
+        <GlossaryFactSection title="Projects that use it" :links="[{ to: '/projects/ticker', label: 'Ticker' }]" />
+    </template>
+</GlossaryTermPage>
+```
+
+#### `GlossaryIndexPage`
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` *(required)* | `string` |  |
+| `highlightCount` | `number` | `1` |
+| `intro` | `string` | `''` |
+| `terms` | `GlossaryTermData[]` | `[]` |
+| `searchPlaceholder` | `string` | `''` |
+
+#### `GlossaryTermPage`
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `entry` *(required)* | `Record<string, any>` |  |
+| `relatedTerms` | `Array<{ path: string; term: string }>` | `[]` |
+| `posts` | `Array<{ path: string; title: string; description?: string; image?: string; categoryText?: string }>` | `[]` |
+| `exampleTitle` | `string` | `''` |
+| `exampleIcon` | `HugeiconsIconDefinition` | `Idea01Icon` |
+
+- **Slots:** `media`, `facts-start`, `facts`.
+
+#### `GlossaryFactSection`
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `title` *(required)* | `string` |  |
+| `icon` | `HugeiconsIconDefinition \| null` | `null` |
+| `links` | `Array<{ to: string; label: string }>` | `[]` |
+
+- **Slots:** `default`.
+
+#### Functions, constants, and types
+
+```ts
+function buildGlossaryLetters(terms: GlossaryTermData[])
+function filterGlossaryTerms({ terms, query }: { terms: Term[]; query: string })
+function groupTermsByLetter({ terms, locale }: { terms: Term[]; locale: string }): GlossaryLetterGroup<Term>[]
+function normalizeSearchText(text: unknown)
+function readTermLetter(term: string)
+interface GlossaryLetterGroup<Term extends GlossaryTermData = GlossaryTermData> {
+    letter: string;
+    terms: Term[];
+}
+interface GlossaryTermData {
+    path: string;
+    term: string;
+    definition: string;
+    aliases?: string[];
+}
 ```
 
 ---

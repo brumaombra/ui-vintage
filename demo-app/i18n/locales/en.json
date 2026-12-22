@@ -25,6 +25,11 @@
 			"title": "Blog tags - UI Vintage Demo",
 			"description": "Browse the tags used by the UI Vintage demo blog.",
 			"breadcrumb": "Tags"
+		},
+		"glossary": {
+			"title": "Glossary - UI Vintage Demo",
+			"description": "A demo glossary built with the UI Vintage glossary pages and Nuxt Content.",
+			"breadcrumb": "Glossary"
 		}
 	},
 	"blog": {
@@ -44,11 +49,17 @@
 		},
 		"footerDescription": "Stories, guides, and release notes from the team behind the UI Vintage component library."
 	},
+	"glossary": {
+		"title": "Interface words, explained",
+		"intro": "A few terms from the blog and the docs of this library, each with a one-line definition, a plain explanation and an example.",
+		"searchPlaceholder": "Search a term, like token or easing"
+	},
 	"navigation": {
 		"breadcrumbs": {
 			"blog": "Blog",
 			"categories": "Categories",
-			"tags": "Tags"
+			"tags": "Tags",
+			"glossary": "Glossary"
 		},
 		"library": "Library",
 		"overview": "Overview",

@@ -25,6 +25,11 @@
 			"title": "Tag del blog - Demo UI Vintage",
 			"description": "Esplora i tag usati dal blog della demo UI Vintage.",
 			"breadcrumb": "Tag"
+		},
+		"glossary": {
+			"title": "Glossario - UI Vintage Demo",
+			"description": "Un glossario dimostrativo fatto con le pagine del glossario di UI Vintage e Nuxt Content.",
+			"breadcrumb": "Glossario"
 		}
 	},
 	"blog": {
@@ -44,11 +49,17 @@
 		},
 		"footerDescription": "Storie, guide e note di rilascio dal team che sviluppa la libreria di componenti UI Vintage."
 	},
+	"glossary": {
+		"title": "Le parole delle interfacce, spiegate",
+		"intro": "Alcuni termini del blog e della documentazione di questa libreria, ognuno con una definizione in una riga, una spiegazione semplice e un esempio.",
+		"searchPlaceholder": "Cerca un termine, come token o easing"
+	},
 	"navigation": {
 		"breadcrumbs": {
 			"blog": "Blog",
 			"categories": "Categorie",
-			"tags": "Tag"
+			"tags": "Tag",
+			"glossary": "Glossario"
 		},
 		"library": "Libreria",
 		"overview": "Panoramica",

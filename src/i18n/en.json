@@ -153,6 +153,20 @@
 				"uses": "use | uses"
 			}
 		},
+		"glossary": {
+			"title": "Glossary",
+			"search": "Search the glossary",
+			"clearSearch": "Clear the search",
+			"results": "{count} term | {count} terms",
+			"noResults": "No term matches \"{query}\".",
+			"letters": "Jump to a letter",
+			"readDefinition": "Read the full definition",
+			"definition": "In one line",
+			"example": "Example",
+			"relatedTerms": "Related terms",
+			"posts": "Guides that use this term",
+			"sources": "Sources"
+		},
 		"errorPage": {
 			"notFound": {
 				"title": "Page not found",

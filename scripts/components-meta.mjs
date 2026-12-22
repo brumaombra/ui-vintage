@@ -767,6 +767,18 @@ setBusy(true, { label: 'Creating...', variant: 'fullscreen', mark: AppLogoMark }
 		category: 'content',
 		description: 'Prose components for Nuxt Content (MDC): code blocks highlighted with shiki, terminals, lists, tables, flows, and dividers.'
 	},
+	'glossary': {
+		category: 'content',
+		description: 'Complete glossary pages, the index and the page of a term. The app keeps one thin file per route that queries Nuxt Content, sets the SEO and passes the data and its own copy. `GlossaryIndexPage` lists the terms under their letters, with a search (by name, other names or definition, ignoring accents) and an A-Z navigation. `GlossaryTermPage` shows a term: its definition in one line, the explanation (the body of the entry), an example, the posts that use it, and a sticky card with the related terms and the sources. Its slots are for the content of the app: `media` under the title (a video), and `facts-start` and `facts` in the card, before and after the related terms, for `GlossaryFactSection`s (a title, then a list of `links` or anything in the slot). The pages live at `/glossary` and `/glossary/<slug>`. Link the terms inside a text with `GlossaryTerm` (`glossary-term`).',
+		example: `
+<GlossaryIndexPage title="Money words, explained" intro="The terms of every guide, in plain words." :terms="terms" search-placeholder="Search a term, like ETF or inflation" />
+
+<GlossaryTermPage :entry="entry" :related-terms="relatedTerms" :posts="posts" example-title="Worked example">
+    <template #facts>
+        <GlossaryFactSection title="Projects that use it" :links="[{ to: '/projects/ticker', label: 'Ticker' }]" />
+    </template>
+</GlossaryTermPage>`
+	},
 	'glossary-term': {
 		category: 'content',
 		description: 'A word or two of a text that open a card with their definition, for the terms of a glossary: underlined, with a small book mark. With `to` the words are a real link to the page of the term (localized, so crawlers and readers without JavaScript reach it, and a click with a modifier key opens it in a new tab) and the card ends with a "Read more" button to it; without `to` they only open the card. The slot is the words as they appear in the text, `term` when it is empty.',

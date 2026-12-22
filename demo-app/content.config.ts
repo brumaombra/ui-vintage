@@ -28,6 +28,27 @@ export default defineContentConfig({
 					})
 				).default([])
 			})
+		}),
+
+		// Glossary collection
+		glossary: defineCollection({
+			type: 'page',
+			source: '**/glossary/*.md',
+			schema: z.object({
+				term: z.string(),
+				definition: z.string(),
+				example: z.string(),
+				aliases: z.array(z.string()).default([]), // Other names of the term, found by the search
+				relatedTerms: z.array(z.string()).default([]), // Slugs of the related terms
+				relatedPosts: z.array(z.string()).default([]), // Slugs of the posts that use the term
+				sources: z.array(
+					z.object({
+						title: z.string(),
+						url: z.string()
+					})
+				).default([]),
+				language: z.string()
+			})
 		})
 	}
 });
