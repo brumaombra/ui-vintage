@@ -153,6 +153,20 @@
 				"uses": "Verwendung | Verwendungen"
 			}
 		},
+		"glossary": {
+			"title": "Glossar",
+			"search": "Im Glossar suchen",
+			"clearSearch": "Suche löschen",
+			"results": "{count} Begriff | {count} Begriffe",
+			"noResults": "Kein Begriff passt zu „{query}“.",
+			"letters": "Zu einem Buchstaben springen",
+			"readDefinition": "Die ganze Definition lesen",
+			"definition": "In einer Zeile",
+			"example": "Beispiel",
+			"relatedTerms": "Verwandte Begriffe",
+			"posts": "Ratgeber zu diesem Begriff",
+			"sources": "Quellen"
+		},
 		"errorPage": {
 			"notFound": {
 				"title": "Seite nicht gefunden",

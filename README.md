@@ -217,7 +217,7 @@ Every entry point, grouped as in the catalog. Each name is also its import subpa
 | **Overlays** | `alert-dialog`, `command`, `dialog`, `hover-card`, `popover`, `sheet`, `tooltip` |
 | **Feedback** | `alert`, `busy`, `busy-indicator`, `confirm-dialog`, `cookie-consent`, `empty-state-card`, `loading-state-card`, `message-dialog`, `message-toast`, `spinner` |
 | **Layouts and app shell** | `background-grid`, `dashboard-shell`, `error-page`, `landing`, `landing-content`, `landing-footer`, `landing-navbar`, `landing-shell`, `language-flag`, `language-selector`, `page-header`, `theme-selector` |
-| **Content and blog** | `blog`, `content`, `glossary-term` |
+| **Content and blog** | `blog`, `content`, `glossary`, `glossary-term` |
 | **Utilities and types** | `common-types`, `utils` |
 
 ### Component catalog
@@ -317,7 +317,7 @@ On every build, the module follows the app's `@brumaombra/ui-vintage/...` import
 <a id="demo-app"></a>
 ## Demo app
 
-`demo-app/` is a documentation-style Nuxt 4 app that shows every component with a live preview and a copyable code tab, a live mini-app on the overview page, a complete blog built with Nuxt Content, and a command palette (`Ctrl/⌘ + K`) to jump to any section. It imports the package through `file:..`, so it runs the same source that is published to npm.
+`demo-app/` is a documentation-style Nuxt 4 app that shows every component with a live preview and a copyable code tab, a live mini-app on the overview page, a complete blog and a small glossary built with Nuxt Content, and a command palette (`Ctrl/⌘ + K`) to jump to any section. It imports the package through `file:..`, so it runs the same source that is published to npm.
 
 It needs Node.js 24.21 or newer. Nuxt Content uses the built-in `node:sqlite` module instead of a native SQLite build.
 
@@ -357,7 +357,7 @@ New entry points need an export in `package.json` and a description and category
 - `@hugeicons/core-free-icons` 4.3 or newer and `@hugeicons/vue` 1 (the icons you pass to `:icon` props, and the ones the components render). Import each icon from its own module, as in the example above: the package barrel makes the build parse the whole icon set.
 - `@nuxtjs/i18n` 10 (the components call `useI18n()`, and every link renders `NuxtLinkLocale`).
 - `@nuxt/image` 2 for image components (the module installs it when needed).
-- `@nuxt/content` 3, only for the `blog` and `content` components.
+- `@nuxt/content` 3, only for the `blog`, `content` and `glossary` components.
 
 ## Troubleshooting
 

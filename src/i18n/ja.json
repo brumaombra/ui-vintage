@@ -153,6 +153,20 @@
 				"uses": "回使用"
 			}
 		},
+		"glossary": {
+			"title": "用語集",
+			"search": "用語集を検索",
+			"clearSearch": "検索をクリア",
+			"results": "{count} 件の用語",
+			"noResults": "「{query}」に一致する用語はありません。",
+			"letters": "文字へ移動",
+			"readDefinition": "定義を詳しく読む",
+			"definition": "ひとことで言うと",
+			"example": "例",
+			"relatedTerms": "関連用語",
+			"posts": "この用語が出てくるガイド",
+			"sources": "出典"
+		},
 		"errorPage": {
 			"notFound": {
 				"title": "ページが見つかりません",

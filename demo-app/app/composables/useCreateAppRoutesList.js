@@ -19,14 +19,15 @@ const staticPages = [
 	'/layouts',
 	'/blog',
 	'/blog/categories',
-	'/blog/tags'
+	'/blog/tags',
+	'/glossary'
 ];
 
 // Blog: content folder of the posts ('' for the content root), path of the posts, categories and tags, and whether there are tag pages (null without a blog)
 const blog = { folder: 'blog', basePath: '/blog', tags: true };
 
 // Other content folders whose markdown files are pages, with their path (e.g. content/projects/clock.md -> /projects/clock)
-const contentPageSections = [];
+const contentPageSections = [{ folder: 'glossary', basePath: '/glossary' }];
 
 // Get the other routes of this app
 const getExtraRoutes = async () => [];

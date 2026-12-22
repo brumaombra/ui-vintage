@@ -1,3 +1,4 @@
+import BookOpen01Icon from '@hugeicons/core-free-icons/BookOpen01Icon';
 import Cursor01Icon from '@hugeicons/core-free-icons/Cursor01Icon';
 import DashboardSquare01Icon from '@hugeicons/core-free-icons/DashboardSquare01Icon';
 import InputTextIcon from '@hugeicons/core-free-icons/InputTextIcon';
@@ -172,6 +173,13 @@ export const demoNavigation: DemoNavigationGroup[] = [{
 		description: 'Landing shell + content',
 		to: '/blog',
 		icon: News01Icon,
+		sections: []
+	}, {
+		id: 'glossary',
+		label: 'Glossary demo',
+		description: 'A-Z index + term pages',
+		to: '/glossary',
+		icon: BookOpen01Icon,
 		sections: []
 	}]
 }];

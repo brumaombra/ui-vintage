@@ -153,6 +153,20 @@
 				"uses": "次使用"
 			}
 		},
+		"glossary": {
+			"title": "术语表",
+			"search": "搜索术语表",
+			"clearSearch": "清除搜索",
+			"results": "{count} 个术语",
+			"noResults": "没有与“{query}”匹配的术语。",
+			"letters": "跳转到字母",
+			"readDefinition": "阅读完整定义",
+			"definition": "一句话解释",
+			"example": "示例",
+			"relatedTerms": "相关术语",
+			"posts": "使用该术语的指南",
+			"sources": "资料来源"
+		},
 		"errorPage": {
 			"notFound": {
 				"title": "找不到页面",

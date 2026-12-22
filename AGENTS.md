@@ -25,6 +25,7 @@ Before writing a custom component, check the catalog's contents list. Common map
 - App layout with a sidebar → `dashboard-shell`; marketing or blog layout → `landing`; page title row → `page-header`.
 - Empty and loading placeholders → `empty-state-card`, `loading-state-card`, `skeleton`.
 - A term inside a text that shows its definition → `glossary-term` (`GlossaryTerm`); never your own popover around the words.
+- Glossary pages with Nuxt Content (an A-Z index with a search, a page per term) → `glossary` (`GlossaryIndexPage`, `GlossaryTermPage`).
 - Blog pages with Nuxt Content → `blog` (`BlogHeaderSection`, `BlogPostHeader`, `PostsList`, `TableOfContents`, `BlogContentRenderer`, ...).
 
 Only build something new when no entry point fits, and compose it from library primitives (`card`, `button`, `field`, ...).

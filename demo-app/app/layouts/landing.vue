@@ -36,6 +36,10 @@ const footerSections = computed(() => [{
 		id: 'tags',
 		label: t('navigation.breadcrumbs.tags'),
 		to: '/blog/tags'
+	}, {
+		id: 'glossary',
+		label: t('navigation.breadcrumbs.glossary'),
+		to: '/glossary'
 	}]
 }, {
 	id: 'library',
