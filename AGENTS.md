@@ -24,6 +24,7 @@ Before writing a custom component, check the catalog's contents list. Common map
 - Haptic feedback → `haptic()` or `useHaptics()` (`haptics`), only for taps that matter (a toggle, an action that went through or failed), never on every button.
 - App layout with a sidebar → `dashboard-shell`; marketing or blog layout → `landing`; page title row → `page-header`.
 - Empty and loading placeholders → `empty-state-card`, `loading-state-card`, `skeleton`.
+- A term inside a text that shows its definition → `glossary-term` (`GlossaryTerm`); never your own popover around the words.
 - Blog pages with Nuxt Content → `blog` (`BlogHeaderSection`, `BlogPostHeader`, `PostsList`, `TableOfContents`, `BlogContentRenderer`, ...).
 
 Only build something new when no entry point fits, and compose it from library primitives (`card`, `button`, `field`, ...).

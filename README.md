@@ -217,7 +217,7 @@ Every entry point, grouped as in the catalog. Each name is also its import subpa
 | **Overlays** | `alert-dialog`, `command`, `dialog`, `hover-card`, `popover`, `sheet`, `tooltip` |
 | **Feedback** | `alert`, `busy`, `busy-indicator`, `confirm-dialog`, `cookie-consent`, `empty-state-card`, `loading-state-card`, `message-dialog`, `message-toast`, `spinner` |
 | **Layouts and app shell** | `background-grid`, `dashboard-shell`, `error-page`, `landing`, `landing-content`, `landing-footer`, `landing-navbar`, `landing-shell`, `language-flag`, `language-selector`, `page-header`, `theme-selector` |
-| **Content and blog** | `blog`, `content` |
+| **Content and blog** | `blog`, `content`, `glossary-term` |
 | **Utilities and types** | `common-types`, `utils` |
 
 ### Component catalog

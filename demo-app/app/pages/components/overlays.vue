@@ -17,6 +17,7 @@ import { Card } from '@brumaombra/ui-vintage/card';
 import { Command, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from '@brumaombra/ui-vintage/command';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@brumaombra/ui-vintage/dialog';
 import { Field, FieldGroup, FieldLabel } from '@brumaombra/ui-vintage/field';
+import { GlossaryTerm } from '@brumaombra/ui-vintage/glossary-term';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@brumaombra/ui-vintage/hover-card';
 import { Input } from '@brumaombra/ui-vintage/input';
 import { KbdGroup } from '@brumaombra/ui-vintage/kbd';
@@ -96,6 +97,11 @@ const sheetCode = `<Sheet>
     <SheetTrigger as-child><Button>Open</Button></SheetTrigger>
     <SheetContent side="right">...</SheetContent>
 </Sheet>`;
+
+const glossaryTermCode = `<p>
+    A <GlossaryTerm term="Spring" definition="An easing that overshoots its target..." to="/blog/why-spring-animations-feel-faster">spring</GlossaryTerm> feels faster than it is.
+    Every color is a <GlossaryTerm term="Design token" definition="A named value...">token</GlossaryTerm>.
+</p>`;
 </script>
 
 <template>
@@ -253,6 +259,13 @@ const sheetCode = `<Sheet>
 				</TooltipTrigger>
 				<TooltipContent :side="side">Tooltip on the {{ side }}</TooltipContent>
 			</Tooltip>
+		</DemoSection>
+
+		<!-- Glossary term -->
+		<DemoSection id="glossary-term" title="Glossary term" badge="New" description="Words of a text that open a card with their definition. With a page of their own they are a real link to it, so crawlers and readers without JavaScript reach it, and the card ends with a button to it." preview-class="flex justify-center py-12!" :code="glossaryTermCode">
+			<p class="max-w-xl text-sm leading-loose text-muted-foreground">
+				A <GlossaryTerm term="Spring" definition="An easing that overshoots its target a little and settles back, like a real object would." to="/blog/why-spring-animations-feel-faster">spring</GlossaryTerm> feels faster than it is, and it takes no more code than a plain ease. Every color here is a <GlossaryTerm term="Design token" definition="A named value (a color, a radius, a font) shared by every component, so one change reaches them all.">token</GlossaryTerm>, so the dark theme comes for free.
+			</p>
 		</DemoSection>
 
 		<!-- Hover card -->

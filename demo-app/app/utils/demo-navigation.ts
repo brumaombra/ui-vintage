@@ -132,6 +132,7 @@ export const demoNavigation: DemoNavigationGroup[] = [{
 			{ id: 'dialog', title: 'Dialog', keywords: 'modal' },
 			{ id: 'sheet', title: 'Sheet', keywords: 'drawer side panel' },
 			{ id: 'popover-tooltip', title: 'Popover & tooltip', keywords: 'floating hint' },
+			{ id: 'glossary-term', title: 'Glossary term', keywords: 'definition word link popover' },
 			{ id: 'hover-card', title: 'Hover card', keywords: 'preview profile' },
 			{ id: 'command', title: 'Command palette', keywords: 'search cmdk spotlight' }
 		]

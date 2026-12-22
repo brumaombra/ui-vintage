@@ -22,7 +22,7 @@ This file lists every public entry point of the package with its components, pro
 - **Overlays:** [alert-dialog](#brumaombraui-vintagealert-dialog), [command](#brumaombraui-vintagecommand), [dialog](#brumaombraui-vintagedialog), [hover-card](#brumaombraui-vintagehover-card), [option-picker-dialog](#brumaombraui-vintageoption-picker-dialog), [popover](#brumaombraui-vintagepopover), [responsive-dialog](#brumaombraui-vintageresponsive-dialog), [sheet](#brumaombraui-vintagesheet), [tooltip](#brumaombraui-vintagetooltip)
 - **Feedback:** [alert](#brumaombraui-vintagealert), [busy](#brumaombraui-vintagebusy), [busy-indicator](#brumaombraui-vintagebusy-indicator), [confirm-dialog](#brumaombraui-vintageconfirm-dialog), [cookie-consent](#brumaombraui-vintagecookie-consent), [empty-state-card](#brumaombraui-vintageempty-state-card), [haptics](#brumaombraui-vintagehaptics), [loading-state-card](#brumaombraui-vintageloading-state-card), [message-dialog](#brumaombraui-vintagemessage-dialog), [message-toast](#brumaombraui-vintagemessage-toast), [spinner](#brumaombraui-vintagespinner)
 - **Layouts and app shell:** [background-grid](#brumaombraui-vintagebackground-grid), [dashboard-shell](#brumaombraui-vintagedashboard-shell), [error-page](#brumaombraui-vintageerror-page), [grid-spotlight](#brumaombraui-vintagegrid-spotlight), [landing](#brumaombraui-vintagelanding), [landing-content](#brumaombraui-vintagelanding-content), [landing-footer](#brumaombraui-vintagelanding-footer), [landing-navbar](#brumaombraui-vintagelanding-navbar), [landing-section-header](#brumaombraui-vintagelanding-section-header), [landing-shell](#brumaombraui-vintagelanding-shell), [language-flag](#brumaombraui-vintagelanguage-flag), [language-selector](#brumaombraui-vintagelanguage-selector), [legal-document](#brumaombraui-vintagelegal-document), [page-header](#brumaombraui-vintagepage-header), [section-title](#brumaombraui-vintagesection-title), [theme-selector](#brumaombraui-vintagetheme-selector)
-- **Content and blog:** [blog](#brumaombraui-vintageblog), [content](#brumaombraui-vintagecontent), [reveal-title](#brumaombraui-vintagereveal-title), [title-highlight](#brumaombraui-vintagetitle-highlight), [youtube-video](#brumaombraui-vintageyoutube-video)
+- **Content and blog:** [blog](#brumaombraui-vintageblog), [content](#brumaombraui-vintagecontent), [glossary-term](#brumaombraui-vintageglossary-term), [reveal-title](#brumaombraui-vintagereveal-title), [title-highlight](#brumaombraui-vintagetitle-highlight), [youtube-video](#brumaombraui-vintageyoutube-video)
 - **Utilities and types:** [common-types](#brumaombraui-vintagecommon-types), [utils](#brumaombraui-vintageutils)
 
 ## Actions
@@ -1575,7 +1575,7 @@ import { Badge } from '@brumaombra/ui-vintage/badge';
 
 ### `@brumaombra/ui-vintage/card`
 
-Surface container with header, title, description, content, footer, and action slots. `interactive` adds a gentle hover lift with a stronger shadow; `color` switches to a tone surface.
+Surface container with header, title, description, content, footer, and action slots. `interactive` adds a gentle hover lift with a stronger shadow; `color` switches to a tone surface. For content that spaces itself, placed straight in the card with no header or content slots, use `padding="all"` (20px on every side, 24px from `md`) instead of adding padding classes; `padding="none"` is for sections that run edge to edge.
 
 ```ts
 import { Card, CardAction, CardContent, CardText, CardDescription, CardFooter, CardHeader, CardMedia, CardTitle } from '@brumaombra/ui-vintage/card';
@@ -3255,7 +3255,7 @@ Toasts, promise-based dialogs, the busy overlay, alerts, and empty or loading st
 
 ### `@brumaombra/ui-vintage/alert`
 
-Inline callout in five tones. Put an icon first, then `AlertTitle` and `AlertDescription`.
+Inline callout in five tones. Put an icon first, then `AlertTitle` and `AlertDescription`: next to the icon, and on phones the description runs under both, at full width and in a smaller text than the title (without a title it stays next to the icon).
 
 ```ts
 import { Alert, AlertDescription, AlertTitle, alertClasses } from '@brumaombra/ui-vintage/alert';
@@ -4617,6 +4617,33 @@ import type { BlogListVariant } from '@brumaombra/ui-vintage/content';
 ```ts
 type BlogListVariant = 'circle' | 'checkmark' | 'numbered' | 'cross'
 ```
+
+---
+
+### `@brumaombra/ui-vintage/glossary-term`
+
+A word or two of a text that open a card with their definition, for the terms of a glossary: underlined, with a small book mark. With `to` the words are a real link to the page of the term (localized, so crawlers and readers without JavaScript reach it, and a click with a modifier key opens it in a new tab) and the card ends with a "Read more" button to it; without `to` they only open the card. The slot is the words as they appear in the text, `term` when it is empty.
+
+```ts
+import { GlossaryTerm } from '@brumaombra/ui-vintage/glossary-term';
+```
+
+```vue
+<p>
+    Your savings grow with <GlossaryTerm term="Compound interest" definition="Interest earned on both your money and the interest it already earned." to="/glossary/compound-interest">compound interest</GlossaryTerm>.
+</p>
+```
+
+#### `GlossaryTerm`
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `term` *(required)* | `string` |  |
+| `definition` *(required)* | `string` |  |
+| `to` | `string` |  |
+| `class` | `HTMLAttributes['class']` |  |
+
+- **Slots:** `default`.
 
 ---
 

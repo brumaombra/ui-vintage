@@ -398,6 +398,10 @@ const youtubeVideoCode = `<YouTubeVideo video-id="8q8d8sys3Ls" title="Nest compa
 					<Card color="green"><CardContent>All systems operational · 99.99% uptime</CardContent></Card>
 					<Card color="yellow"><CardContent>Scheduled maintenance on Sunday at 02:00 UTC</CardContent></Card>
 				</div>
+				<Card padding="all">
+					<p class="text-sm font-semibold text-foreground">Content of your own</p>
+					<p class="mt-1 text-xs leading-relaxed text-muted-foreground">With padding="all" the card pads every side, for content that needs no header or footer.</p>
+				</Card>
 				<InfoCard :icon="PackageIcon" title="What's new" description="A motion system, 20 new components, and a brand-new demo.">
 					<template #right>
 						<Badge text="Latest" color="green" pulse />
