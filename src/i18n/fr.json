@@ -158,7 +158,7 @@
 			"search": "Rechercher dans le glossaire",
 			"clearSearch": "Effacer la recherche",
 			"results": "{count} terme | {count} termes",
-			"noResults": "Aucun terme ne correspond à « {query} ».",
+			"noResults": "Aucun terme ne correspond à « {query} ».",
 			"letters": "Aller à une lettre",
 			"readDefinition": "Lire la définition complète",
 			"definition": "En une ligne",
