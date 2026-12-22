@@ -5,6 +5,7 @@ import Copy01Icon from '@hugeicons/core-free-icons/Copy01Icon';
 import { HugeiconsIcon } from '@hugeicons/vue';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { scrollFocusClasses, useScrollTabIndex } from '../../lib/scroll-tab-index';
 import { Button } from '../ui/button';
 
 type CodeLanguage = string;
@@ -66,7 +67,8 @@ const highlightCode = async () => {
 		const html = await codeToHtml(displayedCode.value, {
 			lang: props.language,
 			themes: { light: 'github-light', dark: 'github-dark' },
-			defaultColor: false
+			defaultColor: false,
+			tabindex: false // The box around the code is the tab stop, only when it scrolls
 		});
 
 		if (requestId === highlightRequest) {
@@ -78,6 +80,10 @@ const highlightCode = async () => {
 };
 
 watch([displayedCode, () => props.language], highlightCode, { immediate: true });
+
+// Let the keyboard scroll lines wider than the window
+const codeRef = ref<HTMLElement | null>(null);
+const tabIndex = useScrollTabIndex(codeRef);
 
 // Copy the formatted code to the clipboard
 const copyCode = async () => {
@@ -134,8 +140,8 @@ const copyCode = async () => {
 			</div>
 
 			<!-- Code content -->
-			<div v-if="highlightedCode" class="code-block-content uv-code-block-content overflow-x-auto" v-html="highlightedCode" />
-			<div v-else class="code-block-content overflow-x-auto">
+			<div v-if="highlightedCode" ref="codeRef" :tabindex="tabIndex" :class="['code-block-content uv-code-block-content overflow-x-auto', scrollFocusClasses]" v-html="highlightedCode" />
+			<div v-else ref="codeRef" :tabindex="tabIndex" :class="['code-block-content overflow-x-auto', scrollFocusClasses]">
 				<pre><code><template v-for="(line, index) in codeLines" :key="index"><span class="line">{{ line }}</span>{{ index < codeLines.length - 1 ? '\n' : '' }}</template></code></pre>
 			</div>
 

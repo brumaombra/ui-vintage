@@ -39,6 +39,9 @@ const inputClasses = computed(() => cn(
 	props.class
 ));
 
+// Width of the usual prefix, an icon: used until the real one is measured, so the text doesn't start under the icon while the page loads
+const PREFIX_ICON_WIDTH_PX = 16;
+
 // Optional prefix (like a search icon) and suffix (like a unit) inside the field: the text never runs under them
 const slots = useSlots();
 const prefixRef = ref<HTMLElement | null>(null);
@@ -46,7 +49,7 @@ const suffixRef = ref<HTMLElement | null>(null);
 const { width: prefixWidth } = useElementSize(prefixRef);
 const { width: suffixWidth } = useElementSize(suffixRef);
 const affixPadding = computed(() => ({
-	...(slots.prefix && prefixWidth.value ? { paddingLeft: `calc(${prefixWidth.value}px + 1.5rem)` } : {}),
+	...(slots.prefix ? { paddingLeft: `calc(${prefixWidth.value || PREFIX_ICON_WIDTH_PX}px + 1.5rem)` } : {}),
 	...(slots.suffix && suffixWidth.value ? { paddingRight: `calc(${suffixWidth.value}px + 1.75rem)` } : {})
 }));
 </script>
