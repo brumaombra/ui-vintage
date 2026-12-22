@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushPromises } from '@vue/test-utils';
 import { mountSuspended } from '@nuxt/test-utils/runtime';
-import { GlossaryFactSection, GlossaryIndexPage, GlossaryTermPage } from '@brumaombra/ui-vintage/glossary';
+import { filterGlossaryTerms, GlossaryFactSection, GlossaryIndexPage, GlossaryTermPage } from '@brumaombra/ui-vintage/glossary';
 import { h } from 'vue';
 
 // The terms of the glossary, as the app reads them from its content
@@ -11,9 +11,10 @@ const TERMS = [
 	{ path: '/glossary/50-30-20-rule', term: '50/30/20 rule', definition: 'A budget in three parts.' }
 ];
 
-// Clear the page after each test
+// Clear the page and its history entry after each test
 afterEach(() => {
 	document.body.innerHTML = '';
+	window.history.replaceState(null, '');
 });
 
 // The A-Z index of the glossary, with its search
@@ -50,6 +51,53 @@ describe('GlossaryIndexPage', () => {
 		expect(wrapper.find('[role="status"]').text()).toBe('3 terms');
 		await wrapper.find('input[type="search"]').setValue('zzz');
 		expect(wrapper.text()).toContain('No term matches "zzz".');
+	});
+
+	// "wifi", "tie breaker" and "sp 500" found nothing, because the glossary writes them in another way
+	it('finds a term however the reader spells it', () => {
+		// Search a glossary whose names and definitions have hyphens, apostrophes and symbols
+		const terms = [
+			{ path: '/glossary/sp-500', term: 'S&P 500', definition: 'An index of 500 large companies.' },
+			{ path: '/glossary/tiebreaker', term: 'Tiebreaker', definition: 'The rule that decides between equal scores.' },
+			{ path: '/glossary/pick-em', term: 'Pick \'em', definition: 'A pool where you pick every winner.' },
+			{ path: '/glossary/access-point', term: 'Access point', definition: 'A device that opens a Wi-Fi network to take part in.' },
+			{ path: '/glossary/expense-ratio', term: 'Expense ratio', definition: 'What a fund costs each year.' }
+		];
+		const search = query => filterGlossaryTerms({ terms, query }).map(term => term.term);
+
+		// Expect the term with each spelling
+		for (const query of ['sp 500', 'S&P', 'sp500']) expect(search(query)).toEqual(['S&P 500']);
+		for (const query of ['tie breaker', 'tiebreaker']) expect(search(query)).toEqual(['Tiebreaker']);
+		for (const query of ['pickem', 'pick em', 'Pick ’em']) expect(search(query)).toEqual(['Pick \'em']);
+		for (const query of ['wifi', 'wi fi', 'Wi-Fi']) expect(search(query)).toEqual(['Access point']);
+
+		// Expect no word made of the pieces of two others ("to take"), and a symbol to count when it is typed ("p/e" isn't in "Expense")
+		expect(search('ota')).toEqual([]);
+		expect(search('p/e')).toEqual([]);
+	});
+
+	// The search was gone after a visit to a term
+	it('keeps the search for the reader who comes back from a term', async () => {
+		// Search and open a term
+		const wrapper = await mountSuspended(GlossaryIndexPage, { props: { title: 'Money words', terms: TERMS } });
+		await wrapper.find('input[type="search"]').setValue('inflat');
+		await wrapper.find('#letter-I a').trigger('click');
+		expect(window.history.state.uvGlossarySearch).toBe('inflat');
+		wrapper.unmount();
+
+		// Come back: expect the same search and the same terms
+		window.history.replaceState({ uvGlossarySearch: 'inflat' }, '');
+		const nextWrapper = await mountSuspended(GlossaryIndexPage, { props: { title: 'Money words', terms: TERMS } });
+		await flushPromises();
+		expect(nextWrapper.find('input[type="search"]').element.value).toBe('inflat');
+		expect(nextWrapper.find('[role="status"]').text()).toBe('1 term');
+	});
+
+	// Screen readers read twenty letters that led nowhere
+	it('hides the letters without terms from screen readers', async () => {
+		const wrapper = await mountSuspended(GlossaryIndexPage, { props: { title: 'Money words', terms: TERMS } });
+		const letters = wrapper.findAll('nav[aria-label="Jump to a letter"] > *');
+		for (const letter of letters) expect(letter.attributes('aria-hidden')).toBe(letter.element.tagName === 'A' ? undefined : 'true');
 	});
 
 	// The clear button disappeared with the search and the keyboard focus fell back to the top of the page
@@ -107,6 +155,15 @@ describe('GlossaryTermPage', () => {
 		expect(countVisiblePosts()).toBe(8);
 		expect(wrapper.text()).not.toContain('Show all');
 		expect(document.activeElement.getAttribute('href')).toBe('/blog/post-7');
+	});
+
+	// The list closed again after a visit to one of its posts
+	it('keeps the list open for the reader who comes back from a post', async () => {
+		window.history.replaceState({ uvGlossaryPostsExpanded: true }, '');
+		const posts = Array.from({ length: 8 }, (_, index) => ({ path: `/blog/post-${index + 1}`, title: `Post ${index + 1}` }));
+		const wrapper = await mountSuspended(GlossaryTermPage, { props: { entry, posts } });
+		await flushPromises();
+		expect(wrapper.text()).not.toContain('Show all');
 	});
 
 	// A few posts need no button

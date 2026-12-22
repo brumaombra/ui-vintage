@@ -4,6 +4,7 @@ import { nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ArrowRight01Icon from '@hugeicons/core-free-icons/ArrowRight01Icon';
 import { HugeiconsIcon } from '@hugeicons/vue';
+import { useHistoryEntryValue } from '../../lib/history-entry';
 import { LoadMoreButton } from '../load-more-button';
 import { Card } from '../ui/card';
 
@@ -24,6 +25,9 @@ const { t } = useI18n();
 const isExpanded = ref(false);
 const listRef = ref<HTMLElement | null>(null);
 
+// Keep the list open for the reader who comes back from a post
+const saveExpanded = useHistoryEntryValue({ key: 'uvGlossaryPostsExpanded', value: isExpanded });
+
 // Show every post, and move the focus to the first new one (the button that had it goes away)
 const showAllPosts = async () => {
 	isExpanded.value = true;
@@ -36,7 +40,7 @@ const showAllPosts = async () => {
 	<div>
 		<!-- Posts as compact rows (the ones after the first few are only hidden, so crawlers find every link) -->
 		<Card padding="none" class="overflow-hidden">
-			<ul ref="listRef" class="divide-y divide-border">
+			<ul ref="listRef" class="divide-y divide-border" @click.capture="saveExpanded">
 				<li v-for="(post, index) in props.posts" v-show="isExpanded || index < INITIAL_POSTS" :key="post.path">
 					<NuxtLinkLocale :to="post.path" class="group/post flex items-center gap-3 p-3 transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/45 md:gap-4 md:px-4">
 						<!-- Featured image (decorative: the link already says the title) -->
