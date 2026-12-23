@@ -2,6 +2,8 @@
 
 These instructions are for agents that build UI in an app that depends on `@brumaombra/ui-vintage`, a Nuxt 4 component library with its own design tokens, motion system, and runtime flows. Reuse the library instead of building UI from scratch.
 
+If you're changing the library itself, in its own repository, start from [section 5](#5-work-on-the-library-itself).
+
 ## 1. Read the catalog first
 
 The complete API reference matching the installed version ships with the package:
@@ -51,3 +53,20 @@ Only build something new when no entry point fits, and compose it from library p
 - Every import path you used appears as an entry point in `COMPONENTS.md`.
 - Every prop and event you used appears in that component's table.
 - No new CSS reimplements something a component or token already provides.
+
+## 5. Work on the library itself
+
+UI Vintage is the public component library behind several Nuxt apps: it's published on npm and GitHub Packages, and it isn't an app. In its repository:
+
+| Path | What's there |
+| --- | --- |
+| `src/components` | The components, one folder per entry point |
+| `src/styles.css` | The design tokens and the shared utilities |
+| `src/i18n` | The library's own texts, in every language |
+| `demo-app` | The documentation site, with a live preview of every component, and the component tests |
+| `scripts` | The generator of `COMPONENTS.md` |
+| `.claude/skills/publish-npm` | How to release a new version |
+
+- `COMPONENTS.md` is generated: run `npm run docs:components` after changing a public API, never edit it by hand.
+- Every app gets a change as soon as it updates, so keep the existing props, events and imports working.
+- Before a pull request, run the checks in the "Development" section of the README.
