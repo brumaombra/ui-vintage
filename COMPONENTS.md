@@ -22,7 +22,7 @@ This file lists every public entry point of the package with its components, pro
 - **Overlays:** [alert-dialog](#brumaombraui-vintagealert-dialog), [command](#brumaombraui-vintagecommand), [dialog](#brumaombraui-vintagedialog), [hover-card](#brumaombraui-vintagehover-card), [option-picker-dialog](#brumaombraui-vintageoption-picker-dialog), [popover](#brumaombraui-vintagepopover), [responsive-dialog](#brumaombraui-vintageresponsive-dialog), [sheet](#brumaombraui-vintagesheet), [tooltip](#brumaombraui-vintagetooltip)
 - **Feedback:** [alert](#brumaombraui-vintagealert), [busy](#brumaombraui-vintagebusy), [busy-indicator](#brumaombraui-vintagebusy-indicator), [confirm-dialog](#brumaombraui-vintageconfirm-dialog), [cookie-consent](#brumaombraui-vintagecookie-consent), [empty-state-card](#brumaombraui-vintageempty-state-card), [haptics](#brumaombraui-vintagehaptics), [loading-state-card](#brumaombraui-vintageloading-state-card), [message-dialog](#brumaombraui-vintagemessage-dialog), [message-toast](#brumaombraui-vintagemessage-toast), [spinner](#brumaombraui-vintagespinner)
 - **Layouts and app shell:** [background-grid](#brumaombraui-vintagebackground-grid), [dashboard-shell](#brumaombraui-vintagedashboard-shell), [error-page](#brumaombraui-vintageerror-page), [grid-spotlight](#brumaombraui-vintagegrid-spotlight), [landing](#brumaombraui-vintagelanding), [landing-content](#brumaombraui-vintagelanding-content), [landing-footer](#brumaombraui-vintagelanding-footer), [landing-navbar](#brumaombraui-vintagelanding-navbar), [landing-section-header](#brumaombraui-vintagelanding-section-header), [landing-shell](#brumaombraui-vintagelanding-shell), [language-flag](#brumaombraui-vintagelanguage-flag), [language-selector](#brumaombraui-vintagelanguage-selector), [legal-document](#brumaombraui-vintagelegal-document), [page-header](#brumaombraui-vintagepage-header), [section-title](#brumaombraui-vintagesection-title), [theme-selector](#brumaombraui-vintagetheme-selector)
-- **Content and blog:** [blog](#brumaombraui-vintageblog), [content](#brumaombraui-vintagecontent), [glossary](#brumaombraui-vintageglossary), [glossary-term](#brumaombraui-vintageglossary-term), [reveal-title](#brumaombraui-vintagereveal-title), [title-highlight](#brumaombraui-vintagetitle-highlight), [youtube-video](#brumaombraui-vintageyoutube-video)
+- **Content and blog:** [blog](#brumaombraui-vintageblog), [content](#brumaombraui-vintagecontent), [glossary](#brumaombraui-vintageglossary), [glossary-term](#brumaombraui-vintageglossary-term), [reveal-title](#brumaombraui-vintagereveal-title), [title-highlight](#brumaombraui-vintagetitle-highlight), [video-player](#brumaombraui-vintagevideo-player), [youtube-video](#brumaombraui-vintageyoutube-video)
 - **Utilities and types:** [common-types](#brumaombraui-vintagecommon-types), [utils](#brumaombraui-vintageutils)
 
 ## Actions
@@ -4770,6 +4770,37 @@ import { TitleHighlight } from '@brumaombra/ui-vintage/title-highlight';
 | `class` | `HTMLAttributes['class']` |  |
 
 - **Slots:** `default`.
+
+---
+
+### `@brumaombra/ui-vintage/video-player`
+
+A video file that keeps the page fast, with the look of `YouTubeVideo`: only its poster loads with the page (lazy unless `priority`), and the player loads when the play button is pressed, then plays at once with its native controls. `captions` adds a WebVTT track, shown by default; set `crossorigin="anonymous"` when the files are on another domain (the captions need it, and that domain must allow the site with CORS). `duration` (seconds) shows the length next to the title. Without JavaScript the button is a link to the video file.
+
+```ts
+import { VideoPlayer } from '@brumaombra/ui-vintage/video-player';
+```
+
+```vue
+<VideoPlayer src="https://media.example.com/intro.mp4" poster="https://media.example.com/intro.webp" captions="https://media.example.com/intro.vtt" captions-label="English" crossorigin="anonymous" title="The course intro" :duration="35" />
+```
+
+#### `VideoPlayer`
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `src` *(required)* | `string` |  |
+| `title` *(required)* | `string` |  |
+| `poster` *(required)* | `string` |  |
+| `posterAlt` | `string` | `''` |
+| `type` | `string` | `'video/mp4'` |
+| `captions` | `string` | `''` |
+| `captionsLanguage` | `string` | `'en'` |
+| `captionsLabel` | `string` | `''` |
+| `crossorigin` | `'anonymous' \| 'use-credentials'` | `undefined` |
+| `duration` | `number` | `undefined` |
+| `priority` | `boolean` | `false` |
+| `class` | `HTMLAttributes['class']` |  |
 
 ---
 

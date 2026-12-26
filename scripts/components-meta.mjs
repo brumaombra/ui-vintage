@@ -787,6 +787,12 @@ setBusy(true, { label: 'Creating...', variant: 'fullscreen', mark: AppLogoMark }
     Your savings grow with <GlossaryTerm term="Compound interest" definition="Interest earned on both your money and the interest it already earned." to="/glossary/compound-interest">compound interest</GlossaryTerm>.
 </p>`
 	},
+	'video-player': {
+		category: 'content',
+		description: 'A video file that keeps the page fast, with the look of `YouTubeVideo`: only its poster loads with the page (lazy unless `priority`), and the player loads when the play button is pressed, then plays at once with its native controls. `captions` adds a WebVTT track, shown by default; set `crossorigin="anonymous"` when the files are on another domain (the captions need it, and that domain must allow the site with CORS). `duration` (seconds) shows the length next to the title. Without JavaScript the button is a link to the video file.',
+		example: `
+<VideoPlayer src="https://media.example.com/intro.mp4" poster="https://media.example.com/intro.webp" captions="https://media.example.com/intro.vtt" captions-label="English" crossorigin="anonymous" title="The course intro" :duration="35" />`
+	},
 	'youtube-video': {
 		category: 'content',
 		description: 'A YouTube video that keeps the page fast: only its thumbnail loads with the page (resized to WebP by Nuxt Image, lazy unless `priority`), and the player loads from the privacy-enhanced youtube-nocookie.com domain when the play button is pressed, then plays at once. Hovering or focusing the button opens the connections to the player beforehand. Without JavaScript the button is a link to the video on YouTube. The module allows `img.youtube.com` in Nuxt Image for the thumbnails; pass `thumbnail` for an image of your own (a video with no HD thumbnail on YouTube). Set `priority` on a video at the top of the page.',
