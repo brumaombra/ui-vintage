@@ -268,6 +268,9 @@
 			"expandAll": "すべて開く",
 			"collapseAll": "すべて閉じる"
 		},
+		"videoPlayer": {
+			"play": "動画を再生: {title}"
+		},
 		"youtubeVideo": {
 			"play": "動画を再生: {title}"
 		}

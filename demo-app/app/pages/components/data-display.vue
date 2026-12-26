@@ -43,6 +43,7 @@ import { StatStrip } from '@brumaombra/ui-vintage/stat-strip';
 import { Skeleton } from '@brumaombra/ui-vintage/skeleton';
 import { Switch } from '@brumaombra/ui-vintage/switch';
 import { ToggleGroup, ToggleGroupItem } from '@brumaombra/ui-vintage/toggle-group';
+import { VideoPlayer } from '@brumaombra/ui-vintage/video-player';
 import { YouTubeVideo } from '@brumaombra/ui-vintage/youtube-video';
 import DemoPageHeader from '~/components/demo/DemoPageHeader.vue';
 import DemoSection from '~/components/demo/DemoSection.vue';
@@ -254,6 +255,7 @@ const avatarCode = `<Avatar size="lg" status="online">
 
 <AvatarGroup :max="4">...</AvatarGroup>`;
 
+const videoPlayerCode = `<VideoPlayer src="/videos/sample.mp4" poster="/videos/sample.webp" captions="/videos/sample.vtt" captions-label="English" title="The 50/30/20 budget" :duration="8" />`;
 const youtubeVideoCode = `<YouTubeVideo video-id="8q8d8sys3Ls" title="Nest comparison: WaKooshi Venus vs Mercury" />`;
 </script>
 
@@ -437,6 +439,11 @@ const youtubeVideoCode = `<YouTubeVideo video-id="8q8d8sys3Ls" title="Nest compa
 		<!-- YouTube video -->
 		<DemoSection id="youtube-video" title="YouTube video" badge="New" description="A light YouTube embed: only a resized WebP thumbnail loads with the page, and the player (privacy-enhanced, no cookies until played) loads when the play button is pressed. Hovering it warms up the connection. Without JavaScript it links to the video on YouTube." :code="youtubeVideoCode">
 			<YouTubeVideo video-id="8q8d8sys3Ls" title="Nest comparison: WaKooshi Venus vs Mercury" class="mx-auto max-w-2xl" />
+		</DemoSection>
+
+		<!-- Video player -->
+		<DemoSection id="video-player" title="Video player" badge="New" description="A video file with the look of the YouTube embed: only its poster loads with the page, and the player loads and plays when the play button is pressed, with WebVTT captions on by default and the length next to the title." :code="videoPlayerCode">
+			<VideoPlayer src="/videos/sample.mp4" poster="/videos/sample.webp" captions="/videos/sample.vtt" captions-label="English" title="The 50/30/20 budget" :duration="8" class="mx-auto max-w-2xl" />
 		</DemoSection>
 
 		<!-- Badges and chips -->
