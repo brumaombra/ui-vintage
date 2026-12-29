@@ -7,6 +7,7 @@ import Cancel01Icon from '@hugeicons/core-free-icons/Cancel01Icon';
 import { HugeiconsIcon } from '@hugeicons/vue';
 import { useI18n } from 'vue-i18n';
 import { useBackButtonClose } from '../../../lib/back-button';
+import { useKeyboardSpace } from '../../../lib/keyboard-space';
 import { cn } from '../../../lib/utils';
 import { Button } from '../button';
 import { dialogSizeClasses, type DialogSize } from '../dialog';
@@ -62,11 +63,15 @@ const modeClasses: Record<ResponsiveDialogMode, string> = {
 };
 const contentClass = computed(() => cn('fixed z-50 flex flex-col shadow-elevated-xl outline-none', modeClasses[mode.value], mode.value === 'dialog' && dialogSizeClasses[props.size], props.class));
 
+// While the keyboard of the phone is open, the sheet sits above it and fits in what stays visible, below the status bar (the keyboard covers the page without resizing it, so the sheet and its fields would be under it)
+const keyboardSpace = useKeyboardSpace(() => props.open && mode.value === 'sheet');
+const contentStyle = computed(() => keyboardSpace.value ? { bottom: `${keyboardSpace.value.bottom}px`, maxHeight: `calc(${keyboardSpace.value.maxHeight}px - env(safe-area-inset-top, 0px))` } : undefined);
+
 // Classes of the footer: buttons full width and stacked in the sheet and the panel, side by side on the right in the dialog (the main action, first in the slot, on top on phones and rightmost in the dialog)
 const footerClasses = computed(() => cn(
 	'flex shrink-0 gap-2 border-t border-border px-4 py-3',
 	mode.value === 'dialog' ? 'flex-row-reverse justify-start' : 'flex-col',
-	mode.value === 'sheet' && 'pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
+	mode.value === 'sheet' && !keyboardSpace.value && 'pb-[calc(0.75rem+env(safe-area-inset-bottom))]', // Room for the home bar, which the keyboard covers
 	props.footerClass
 ));
 
@@ -96,7 +101,7 @@ useBackButtonClose({ open: () => props.open, close: () => handleOpenChange(false
 			<DialogOverlay data-slot="responsive-dialog-overlay" class="uv-overlay-motion fixed inset-0 isolate z-50 bg-black/40 backdrop-blur-[3px] dark:bg-black/60" />
 
 			<!-- The dialog: header, content that scrolls, footer that stays in view -->
-			<DialogContent data-slot="responsive-dialog" :data-mode="mode" tabindex="-1" :class="contentClass" v-bind="contentAttrs" @open-auto-focus="handleOpenAutoFocus">
+			<DialogContent data-slot="responsive-dialog" :data-mode="mode" tabindex="-1" :class="contentClass" :style="contentStyle" v-bind="contentAttrs" @open-auto-focus="handleOpenAutoFocus">
 				<!-- Header: the title, extra actions and close -->
 				<div data-slot="responsive-dialog-header" class="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3">
 					<DialogTitle data-slot="responsive-dialog-title" class="min-w-0 truncate text-base font-semibold text-foreground">{{ props.title }}</DialogTitle>
@@ -110,8 +115,8 @@ useBackButtonClose({ open: () => props.open, close: () => handleOpenChange(false
 					</div>
 				</div>
 
-				<!-- Content -->
-				<div data-slot="responsive-dialog-body" :class="cn('min-h-0 flex-1 overflow-y-auto p-4', props.bodyClass)">
+				<!-- Content (a field brought into view keeps some room around it) -->
+				<div data-slot="responsive-dialog-body" :class="cn('min-h-0 flex-1 scroll-py-4 overflow-y-auto p-4', props.bodyClass)">
 					<DialogDescription v-if="props.description" data-slot="responsive-dialog-description" :class="props.hideDescription ? 'sr-only' : 'mb-4 text-xs leading-5 text-muted-foreground sm:text-sm'">{{ props.description }}</DialogDescription>
 					<slot :mode="mode" />
 				</div>
