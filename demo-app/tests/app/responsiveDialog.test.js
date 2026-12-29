@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { h } from 'vue';
 import { flushPromises } from '@vue/test-utils';
 import { mountSuspended } from '@nuxt/test-utils/runtime';
@@ -21,6 +21,20 @@ const mountDialog = props => mountSuspended(ResponsiveDialog, {
 	}
 });
 
+// The visible part of the screen, which the keyboard of a phone makes shorter without resizing the page
+const stubKeyboard = () => {
+	const viewport = Object.assign(new EventTarget(), { height: window.innerHeight, offsetTop: 0, scale: 1 });
+	vi.stubGlobal('visualViewport', viewport);
+
+	// Open the keyboard (0 closes it), or move the visible part of the page
+	viewport.setKeyboard = async (height, offsetTop = 0) => {
+		Object.assign(viewport, { height: window.innerHeight - height, offsetTop });
+		viewport.dispatchEvent(new Event('resize'));
+		await flushPromises();
+	};
+	return viewport;
+};
+
 // One dialog for every screen: a sheet on phones, a centered dialog or a side panel on larger screens
 describe('ResponsiveDialog', () => {
 	let wrapper;
@@ -35,6 +49,7 @@ describe('ResponsiveDialog', () => {
 	afterEach(() => {
 		wrapper?.unmount();
 		window.matchMedia = originalMatchMedia;
+		vi.unstubAllGlobals();
 	});
 
 	// On a phone it is a sheet from the bottom, with room for the home bar under its footer
@@ -44,6 +59,65 @@ describe('ResponsiveDialog', () => {
 		expect(dialog().className).toContain('bottom-0');
 		expect(footer().className).toContain('env(safe-area-inset-bottom)');
 		expect(footer().className).toContain('flex-col');
+	});
+
+	// The keyboard of the phone covers the page without resizing it: the sheet used to stay under it, with the field being typed out of sight
+	it('sits above the keyboard on phones', async () => {
+		const viewport = stubKeyboard();
+		wrapper = await mountDialog();
+		expect(dialog().style.bottom).toBe('');
+
+		// Open the keyboard: the sheet is above it, no taller than what stays visible (below the status bar), without room for the home bar the keyboard covers
+		await viewport.setKeyboard(300);
+		expect(dialog().style.bottom).toBe('300px');
+		expect(dialog().style.maxHeight).toContain(`${window.innerHeight - 300}px`);
+		expect(footer().className).not.toContain('safe-area');
+
+		// Close it: back at the bottom of the screen
+		await viewport.setKeyboard(0);
+		expect(dialog().style.bottom).toBe('');
+		expect(dialog().style.maxHeight).toBe('');
+		expect(footer().className).toContain('safe-area');
+	});
+
+	// The sheet gets shorter with the keyboard, which can leave the field being typed below the part that shows
+	it('keeps the field being typed in view', async () => {
+		const viewport = stubKeyboard();
+		wrapper = await mountDialog();
+		const field = document.querySelector('[data-test="notes"]');
+		field.scrollIntoView = vi.fn();
+		field.focus();
+		await viewport.setKeyboard(300);
+		expect(field.scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' });
+
+		// Moving the page with the keyboard open moves the sheet, and doesn't pull the field back
+		await viewport.setKeyboard(300, 50);
+		expect(dialog().style.bottom).toBe('250px');
+		expect(field.scrollIntoView).toHaveBeenCalledTimes(1);
+	});
+
+	// A sheet opened with the keyboard already there fits at once, and a closed one follows nothing
+	it('only follows the keyboard while it is open', async () => {
+		const viewport = stubKeyboard();
+		wrapper = await mountDialog({ open: false });
+		await viewport.setKeyboard(300);
+		await wrapper.setProps({ open: true });
+		await flushPromises();
+		expect(dialog().style.bottom).toBe('300px');
+
+		// Close it: it lets go of the keyboard
+		const removeListener = vi.spyOn(viewport, 'removeEventListener');
+		await wrapper.setProps({ open: false });
+		expect(removeListener.mock.calls.map(([name]) => name)).toEqual(['resize', 'scroll']);
+	});
+
+	// The browser already brings a field of a centered dialog or a panel into view: they stay where they are
+	it('leaves the other shapes where they are', async () => {
+		isWideScreen = true;
+		const viewport = stubKeyboard();
+		wrapper = await mountDialog();
+		await viewport.setKeyboard(300);
+		expect(dialog().style.bottom).toBe('');
 	});
 
 	// On a larger screen it is a centered dialog by default, of the size asked, with the buttons on the right
