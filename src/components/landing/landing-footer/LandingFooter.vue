@@ -2,7 +2,8 @@
 import LogoImage from '../../logo-image/LogoImage.vue';
 import FavouriteIcon from '@hugeicons/core-free-icons/FavouriteIcon';
 import { HugeiconsIcon } from '@hugeicons/vue';
-import { computed, type HTMLAttributes } from 'vue';
+import { useState } from 'nuxt/app';
+import { computed, onMounted, type HTMLAttributes } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { cn } from '../../../lib/utils';
 import type { HeadingLevel, HugeiconsIconDefinition } from '../../../lib/common-types';
@@ -41,6 +42,7 @@ const props = withDefaults(defineProps<{
 	socialLinks?: LandingFooterSocialLink[];
 	authorName?: string;
 	authorLink?: string;
+	/** @default new Date().getFullYear() */
 	year?: number;
 	showBottomBar?: boolean;
 	/** @default 2 */
@@ -59,7 +61,6 @@ const props = withDefaults(defineProps<{
 	socialLinks: () => [],
 	authorName: '',
 	authorLink: '',
-	year: () => new Date().getFullYear(),
 	showBottomBar: true
 });
 
@@ -69,6 +70,9 @@ const headingTag = computed(() => `h${props.headingLevel ?? props.level ?? 2}`);
 const { t } = useI18n();
 const logoAlt = computed(() => props.appName ? t('uiVintage.common.logo', { name: props.appName }) : t('uiVintage.common.home'));
 const hasSingleSection = computed(() => props.sections.length === 1);
+
+// Year rendered on the server (kept in the payload so hydration matches), then the visitor's year once mounted (prerendered pages keep the build year)
+const currentYear = useState('uiVintageFooterYear', () => new Date().getFullYear());
 
 // Get the link props (new tab links open in a separate, unlinked tab)
 const getLinkProps = (link: LandingFooterLink) => {
@@ -82,6 +86,11 @@ const getLinkProps = (link: LandingFooterLink) => {
 const lightLogo = computed(() => props.appLogo || props.appLogoDark || '');
 const darkLogo = computed(() => props.appLogoDark || props.appLogo || '');
 const hasDarkLogo = computed(() => darkLogo.value !== lightLogo.value);
+
+// Show the current year once mounted
+onMounted(() => {
+	currentYear.value = new Date().getFullYear();
+});
 </script>
 
 <template>
@@ -158,7 +167,7 @@ const hasDarkLogo = computed(() => darkLogo.value !== lightLogo.value);
 			<div v-if="props.showBottomBar" :class="cn('mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 text-xs md:text-sm text-muted-foreground md:flex-row', props.bottomBarClass)">
 				<!-- Copyright -->
 				<div>
-					&copy; {{ props.year }} {{ props.appName }}. {{ t('uiVintage.footer.allRightsReserved') }}
+					&copy; {{ props.year ?? currentYear }} {{ props.appName }}. {{ t('uiVintage.footer.allRightsReserved') }}
 				</div>
 
 				<!-- Author -->
